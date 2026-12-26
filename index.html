@@ -2335,7 +2335,6 @@ X.labok=()=>{const k=num($('#lk').value,0,900,-1);if(k<0)return $('#lk').focus()
      under the answer; the projection changes live when you change the pace.
    Steps: about you · your body · your health · your day · your training · your plan, then the study, then home. */
 document.head.insertAdjacentHTML('beforeend',`<style>
-html[lang=en] body,html[lang=en] body *{font-family:"Plus Jakarta Sans",Alexandria,sans-serif!important}
 .ob:has(.q6){padding:0}
 .q6{flex:1;display:flex;flex-direction:column;gap:12px;min-height:100%;padding:10px 20px max(20px,env(safe-area-inset-bottom))}
 .q6 .hd{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px}
@@ -2919,7 +2918,7 @@ addEventListener('hashchange',()=>{const g=takeP(location.hash);if(g)location.re
    fitness), activity, women's health (women only), health, training week (fitness), allergies (food), then the plan screen of start.js,
    the study, and home. The answers are kept in S.qz and copied into the fields the plan already uses (sex, age, h, w, mode, goal,
    steps, cond, meds, lmp/clen, days). Class names start with "qz-" so the app's own styles do not reach them.
-   Built from the test page by a script; edit here from now on. Arabic only for now; the English texts are still to write. */
+   Built from the test page by a script; edit here from now on. Arabic and English: every text goes through L(ar,en), and lists keep a stable key with both names. */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .qz{--bg:#F6F0E4;--card:#FFFAF1;--ink:#3B2E22;--mute:#7A6B58;--line:#E6DAC6;--pri:#7FA544;--deep:#4F6E26;--tint:#E8F0D6;--link:#5E7F2E;--acc:#E0712C;
  flex:1;display:flex;flex-direction:column;min-height:100%;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
@@ -2931,6 +2930,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .qz-hd{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
 .qz-bk{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 14px 0 12px;border-radius:99px;background:var(--card);font-weight:700;font-size:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .qz-bk svg{width:16px;height:16px}
+[dir=ltr] .qz-bk svg{transform:scaleX(-1)}
+[dir=ltr] .qz-pc .qz-br i.qz-now{background:linear-gradient(to right,var(--pri) 50%,var(--line) 50%)}
 .qz-bk[hidden]{visibility:hidden;display:inline-flex}
 .qz-pc{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:20px;padding:6px 12px 6px 6px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .qz-pc .qz-cf{width:46px;height:46px;flex:none;position:relative;overflow:hidden}
@@ -3128,20 +3129,20 @@ soy:s(`<path d="M8 32c2-10 10-18 22-21 5-1 9 1 10 4 1 4-2 7-6 9-8 4-12 10-17 12-
 /* state: what the person answered */
 const A0=()=>({sex:null,bd:{d:15,m:6,y:1994},bdSkip:false,h:165,w:72,prog:null,goals:[],mus:[],act:null,wm:'none',preg:3,cyc:false,per:[],pain:[],ill:[],med:[],days:[1,3,5],min:45,alg:[]});
 let A;const QA=()=>{if(!S.qz||typeof S.qz!=='object')S.qz=A0();A=S.qz;for(const[k,v]of Object.entries(A0()))if(A[k]===undefined)A[k]=v;return A};QA();
-const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+const MONTHS_AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'],MONTHS=()=>L(MONTHS_AR,MONTHS_EN)
 const fit=()=>A.prog==='both'||A.prog==='fit', food=()=>A.prog==='both'||A.prog==='food';
 /* which screens, in order: the list changes with the answers */
 const STEPS=()=>['intro','sex','birth','hw','prog','goal','act',...(A.sex==='f'?['women']:[]),'health',...(fit()?['week']:[]),...(food()?['allergy']:[]),'end'];
-const SEC={sex:'عنك',birth:'عنك',hw:'جسمك',prog:'برنامجك',goal:'هدفك',act:'يومك',women:'صحتك',health:'صحتك',week:'أسبوعك',allergy:'أكلك'};
+const SEC={sex:['عنك','About you'],birth:['عنك','About you'],hw:['جسمك','Your body'],prog:['برنامجك','Your programme'],goal:['هدفك','Your goal'],act:['يومك','Your day'],women:['صحتك','Your health'],health:['صحتك','Your health'],week:['أسبوعك','Your week'],allergy:['أكلك','Your food']};
 function age(){const {d,m,y}=A.bd,n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))a--;return a}
-const nx=(ok,t='متابعة')=>`<button class="qz-go" data-a="next" ${ok?'':'disabled'}>${t}</button>`;
+const nx=(ok,t=L('متابعة','Continue'))=>`<button class="qz-go" data-a="next" ${ok?'':'disabled'}>${t}</button>`;
 const tick='✓';
 const opt=(on,ic,t,s,fn,dis)=>`<button class="qz-op" aria-pressed="${!!on}" onclick="with(QZ){${fn}}" ${dis?'disabled':''}>${ic?`<span class="qz-ic">${ic}</span>`:''}<span class="qz-t"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="qz-tk">${on?tick:''}</span></button>`;
 const AF={};
 const V={};
 /* 0 · let's build your plan, with an example of what they get */
-V.intro=()=>[`<div class="qz-hero"><div class="qz-cfb"><video src="${CV.base}idle${CV.ext}" poster="${CV.base}poster.webp" autoplay loop muted playsinline></video></div><h1>لنبنِ خطتك</h1><p class="qz-why" style="margin:0">أسئلة قصيرة عن جسمك ويومك، في دقيقتين تقريبًا. من إجاباتك نحسب لك:</p></div>
- <div class="qz-gt">${[['energy','سعراتك اليومية','حسب جسمك وحركتك وهدفك'],['muscle','بروتينك','حتى تحافظ على عضلك'],['water','ماؤك','حسب جو مدينتك'],['fit','أسبوع تمارينك','بأيامك ووقتك']].map(([k,t,s])=>`<div>${QI[k]}<b>${t}</b><small>${s}</small></div>`).join('')}</div>`,nx(true,'لنبدأ')];
+V.intro=()=>[`<div class="qz-hero"><div class="qz-cfb"><video src="${CV.base}idle${CV.ext}" poster="${CV.base}poster.webp" autoplay loop muted playsinline></video></div><h1>${L(`لنبنِ خطتك`,`Let’s build your plan`)}</h1><p class="qz-why" style="margin:0">${L(`أسئلة قصيرة عن جسمك ويومك، في دقيقتين تقريبًا. من إجاباتك نحسب لك:`,`A few short questions about your body and your day, about two minutes. From your answers we work out:`)}</p></div>
+ <div class="qz-gt">${[['energy','سعراتك اليومية','حسب جسمك وحركتك وهدفك','Your daily calories','From your body, movement and goal'],['muscle','بروتينك','حتى تحافظ على عضلك','Your protein','So you keep your muscle'],['water','ماؤك','حسب جو مدينتك','Your water','For your city’s weather'],['fit','أسبوع تمارينك','بأيامك ووقتك','Your training week','On your days, in your time']].map(([k,t,s,te,se])=>`<div>${QI[k]}<b>${L(t,te)}</b><small>${L(s,se)}</small></div>`).join('')}</div>`,nx(true,L('لنبدأ','Let’s start'))];
 /* 1 · sex: male and female only */
 const fig=(f,on)=>{const c=on?{bg:'#E3EDCF',t:'#A9C67A',t2:'#8DAE5E',b:'#4F6E26',s:'#F1C7A5',s2:'#E2AF8A',h:'#5A3A2A',o:'#E0712C'}:{bg:'#EFE7D8',t:'#DCCFB8',t2:'#D0C2A9',b:'#C4B497',s:'#EADCC8',s2:'#DFCFB8',h:'#B9A88C',o:'#CDBFA6'};
  const arm=(x1,y1,x2,y2,col)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${col}" stroke-width="9" stroke-linecap="round"/><circle cx="${x2}" cy="${y2+3}" r="4.6" fill="${c.s}"/>`;
@@ -3159,17 +3160,17 @@ const fig=(f,on)=>{const c=on?{bg:'#E3EDCF',t:'#A9C67A',t2:'#8DAE5E',b:'#4F6E26'
   <path d="M32 48c5-3 10-4 16-4s11 1 16 4c3 2 4 5 4 9l-2 33H30l-2-33c0-4 1-7 4-9z" fill="${c.t}"/>
   <path d="M30 88h36l-1 50H52l-4-36-4 36H31z" fill="${c.b}"/>`}
  <ellipse cx="${f?40:37}" cy="140" rx="7" ry="3.6" fill="${c.o}"/><ellipse cx="${f?56:59}" cy="140" rx="7" ry="3.6" fill="${c.o}"/></svg>`};
-V.sex=()=>[`<h1>ما جنسك؟</h1><p class="qz-why">احتياج الجسم من السعرات والتمارين يختلف بين الأنثى والذكر.</p>
- <div class="qz-sx"><button aria-pressed="${A.sex==='f'}" onclick="with(QZ){A.sex='f';render()}">${fig(1,A.sex==='f')}<b>أنثى</b></button><button aria-pressed="${A.sex==='m'}" onclick="with(QZ){A.sex='m';render()}">${fig(0,A.sex==='m')}<b>ذكر</b></button></div>`,nx(A.sex)];
+V.sex=()=>[`<h1>${L(`ما جنسك؟`,`What is your sex?`)}</h1><p class="qz-why">${L(`احتياج الجسم من السعرات والتمارين يختلف بين الأنثى والذكر.`,`Calorie and training needs differ between female and male.`)}</p>
+ <div class="qz-sx"><button aria-pressed="${A.sex==='f'}" onclick="with(QZ){A.sex='f';render()}">${fig(1,A.sex==='f')}<b>${L('أنثى','Female')}</b></button><button aria-pressed="${A.sex==='m'}" onclick="with(QZ){A.sex='m';render()}">${fig(0,A.sex==='m')}<b>${L('ذكر','Male')}</b></button></div>`,nx(A.sex)];
 /* 2 · birth date: three wheels; optional */
-V.birth=()=>{const a=age(),ok=a>=18;return[`<h1>متى وُلدت؟</h1><p class="qz-why">نحسب منه عمرك واحتياجك بدقة، ونحتفل معك بعيد ميلادك.</p>
+V.birth=()=>{const a=age(),ok=a>=18;return[`<h1>${L(`متى وُلدت؟`,`When were you born?`)}</h1><p class="qz-why">${L(`نحسب منه عمرك واحتياجك بدقة، ونحتفل معك بعيد ميلادك.`,`It gives your exact age and needs, and we celebrate your birthday with you.`)}</p>
  <div class="qz-dt"><div class="qz-col" id="cd"></div><div class="qz-col" id="cm"></div><div class="qz-col" id="cy"></div></div>
- <div class="qz-age ${ok?'':'qz-bad'}" id="ag">${ok?`عمرك ${a} سنة`:'التطبيق الآن لمن عمره 18 سنة أو أكثر.'}</div>`,
+ <div class="qz-age ${ok?'':'qz-bad'}" id="ag">${ok?L(`عمرك ${a} سنة`,`You are ${a}`):L('التطبيق الآن لمن عمره 18 سنة أو أكثر.','For now the app is for people aged 18 or over.')}</div>`,
  nx(ok)]};
 AF.birth=()=>{const mk=(id,arr,key,val)=>{const c=$('#'+id);c.innerHTML='<div class="qz-pad"></div>'+arr.map(v=>`<div data-v="${v[0]}">${v[1]}</div>`).join('')+'<div class="qz-pad"></div>';
  const i=arr.findIndex(v=>v[0]===val);c.scrollTop=i*44;const mark=()=>{const k=Math.round(c.scrollTop/44);[...c.children].forEach((e,j)=>e.classList.toggle('qz-on',j===k+1));return arr[Math.min(arr.length-1,Math.max(0,k))][0]};mark();
- let t;c.onscroll=()=>{const v=mark();clearTimeout(t);t=setTimeout(()=>{A.bd[key]=v;const a=age(),g=$('#ag');g.className='qz-age'+(a>=18?'':' qz-bad');g.textContent=a>=18?`عمرك ${a} سنة`:'التطبيق الآن لمن عمره 18 سنة أو أكثر.';document.querySelector('.qz-go').disabled=a<18},90)}};
- mk('cd',Array.from({length:31},(_,i)=>[i+1,i+1]),'d',A.bd.d);mk('cm',MONTHS.map((n,i)=>[i+1,n]),'m',A.bd.m);mk('cy',Array.from({length:80},(_,i)=>[2008-i,2008-i]),'y',A.bd.y)};
+ let t;c.onscroll=()=>{const v=mark();clearTimeout(t);t=setTimeout(()=>{A.bd[key]=v;const a=age(),g=$('#ag');g.className='qz-age'+(a>=18?'':' qz-bad');g.textContent=a>=18?L(`عمرك ${a} سنة`,`You are ${a}`):L('التطبيق الآن لمن عمره 18 سنة أو أكثر.','For now the app is for people aged 18 or over.');document.querySelector('.qz-go').disabled=a<18},90)}};
+ mk('cd',Array.from({length:31},(_,i)=>[i+1,i+1]),'d',A.bd.d);mk('cm',MONTHS().map((n,i)=>[i+1,n]),'m',A.bd.m);mk('cy',Array.from({length:80},(_,i)=>[2008-i,2008-i]),'y',A.bd.y)};
 /* 3 · height and weight together: the figure answers both */
 /* height and weight figure in the flat style of the sex icons (26 Dec 2026): about 7.5 heads tall; height sets the size, BMI the build */
 function bodySVG(){const h=A.h,w=A.w,bmi=w/((h/100)**2),f=A.sex!=='m',k=Math.max(-.45,Math.min(1.5,(bmi-22)/10));
@@ -3192,34 +3193,34 @@ function bodySVG(){const h=A.h,w=A.w,bmi=w/((h/100)**2),f=A.sex!=='m',k=Math.max
   :`<circle cx="0" cy="18" r="16" fill="${C.s}"/><path d="M-16 17c-1-12 6-17 16-17s17 5 16 15c-7 0-13-2-17-7-3 5-8 8-15 9z" fill="${C.h}"/>`;
  return`<svg viewBox="0 0 250 300" preserveAspectRatio="xMidYMax meet"><line x1="20" y1="290" x2="230" y2="290" stroke="#E6DAC6" stroke-width="2"/>
  <g transform="translate(125 ${top}) scale(${sc})">${g}</g><line x1="232" y1="${top}" x2="232" y2="290" stroke="#B5A587" stroke-width="1.5" stroke-dasharray="3 4"/></svg>`}
-function bmiTxt(){const b=A.w/((A.h/100)**2);const t=b<18.5?'أقل من الصحي':b<25?'في المدى الصحي':b<30?'أعلى قليلًا من الصحي':'أعلى من الصحي';return`مؤشر كتلة الجسم ${b.toFixed(1)} · ${t}`}
-V.hw=()=>[`<h1>كم طولك ووزنك؟</h1><p class="qz-why">حرّك المسطرة للطول، وأدر الميزان للوزن. الشكل يتغيّر معك.</p>
- <div class="qz-hw"><div class="qz-fig"><span class="qz-bm" id="bm">${bmiTxt()}</span><div id="fg">${bodySVG()}</div></div><div class="qz-rul" id="rul"><div class="qz-tape" id="tape"></div><div class="qz-mk"></div><div class="qz-val" id="hv">${A.h}<small> سم</small></div></div></div>
- <div class="qz-dial"><svg id="dl" viewBox="0 0 300 160"></svg><div class="qz-num" id="wv"></div><div class="qz-pm"><button onclick="with(QZ){setW(A.w-.5)}" aria-label="أنقص">−</button><span>الوزن بالكيلوغرام</span><button onclick="with(QZ){setW(A.w+.5)}" aria-label="زد">+</button></div></div>`,nx(true)];
+function bmiTxt(){const b=A.w/((A.h/100)**2);const t=b<18.5?L('أقل من الصحي','below the healthy range'):b<25?L('في المدى الصحي','in the healthy range'):b<30?L('أعلى قليلًا من الصحي','a little above healthy'):L('أعلى من الصحي','above healthy');return`${L('مؤشر كتلة الجسم','BMI')} ${b.toFixed(1)} · ${t}`}
+V.hw=()=>[`<h1>${L(`كم طولك ووزنك؟`,`How tall are you, and how much do you weigh?`)}</h1><p class="qz-why">${L(`حرّك المسطرة للطول، وأدر الميزان للوزن. الشكل يتغيّر معك.`,`Slide the ruler for height and turn the scale for weight. The figure changes with you.`)}</p>
+ <div class="qz-hw"><div class="qz-fig"><span class="qz-bm" id="bm">${bmiTxt()}</span><div id="fg">${bodySVG()}</div></div><div class="qz-rul" id="rul"><div class="qz-tape" id="tape"></div><div class="qz-mk"></div><div class="qz-val" id="hv">${A.h}<small> ${L('سم','cm')}</small></div></div></div>
+ <div class="qz-dial"><svg id="dl" viewBox="0 0 300 160"></svg><div class="qz-num" id="wv"></div><div class="qz-pm"><button onclick="with(QZ){setW(A.w-.5)}" aria-label="${L('أنقص','Less')}">−</button><span>${L(`الوزن بالكيلوغرام`,`Weight in kilograms`)}</span><button onclick="with(QZ){setW(A.w+.5)}" aria-label="${L('زد','More')}">+</button></div></div>`,nx(true)];
 function setW(v){A.w=Math.round(Math.max(35,Math.min(200,v))*2)/2;drawDial();$('#fg').innerHTML=bodySVG();$('#bm').textContent=bmiTxt()}
 function drawDial(){const W=A.w,cx=150,cy=150,R=118;let s='';
  for(let k=-30;k<=30;k++){const v=Math.round(W)+k*1;if(v<35||v>200)continue;const a=Math.PI/2-(v-W)*0.05;if(a<0.05||a>Math.PI-0.05)continue;const big=v%5===0,r1=R,r2=R-(big?18:9);
   s+=`<line x1="${cx+r1*Math.cos(a)}" y1="${cy-r1*Math.sin(a)}" x2="${cx+r2*Math.cos(a)}" y2="${cy-r2*Math.sin(a)}" stroke="${big?'#B5A587':'#D8CBB3'}" stroke-width="${big?2:1.4}" stroke-linecap="round"/>`;
   if(v%10===0)s+=`<text x="${cx+(R-32)*Math.cos(a)}" y="${cy-(R-32)*Math.sin(a)+4}" text-anchor="middle" font-family="Alexandria" font-size="11" font-weight="600" fill="#7A6B58">${v}</text>`}
  $('#dl').innerHTML=`<path d="M${cx-R-14} ${cy} A${R+14} ${R+14} 0 0 1 ${cx+R+14} ${cy}" fill="none" stroke="#F3ECDD" stroke-width="16" stroke-linecap="round"/>${s}<path d="M${cx} ${cy-R-10} l-7 -12 h14z" fill="#7FA544"/><line x1="${cx}" y1="${cy-R+2}" x2="${cx}" y2="${cy-R+26}" stroke="#7FA544" stroke-width="3" stroke-linecap="round"/>`;
- $('#wv').innerHTML=`${W%1?W.toFixed(1):W}<small> كغ</small>`}
+ $('#wv').innerHTML=`${W%1?W.toFixed(1):W}<small> ${L('كغ','kg')}</small>`}
 AF.hw=()=>{drawDial();
  /* weight: drag sideways on the dial, like turning a scale */
  const dl=$('#dl');let x0=null,w0;dl.onpointerdown=e=>{x0=e.clientX;w0=A.w;dl.setPointerCapture(e.pointerId)};dl.onpointermove=e=>{if(x0===null)return;setW(w0-(e.clientX-x0)/6)};dl.onpointerup=dl.onpointercancel=()=>x0=null;
  dl.onwheel=e=>{e.preventDefault();setW(A.w+(e.deltaY>0?-.5:.5))};
  /* height: a tall ruler you pull up and down */
  const tp=$('#tape'),PX=6;let t='';for(let v=120;v<=220;v++){const y=(220-v)*PX;t+=`<i class="qz-tk2 ${v%5?'qz-s':'qz-m'}" style="top:${y}px"></i>${v%10===0?`<span class="qz-lab" style="top:${y}px">${v}</span>`:''}`}tp.innerHTML=t;tp.style.height=(100*PX)+'px';
- const place=()=>{tp.style.transform=`translateY(${150-(220-A.h)*PX}px)`;$('#hv').innerHTML=`${A.h}<small> سم</small>`};place();
+ const place=()=>{tp.style.transform=`translateY(${150-(220-A.h)*PX}px)`;$('#hv').innerHTML=`${A.h}<small> ${L('سم','cm')}</small>`};place();
  const ru=$('#rul');let y0=null,h0;ru.onpointerdown=e=>{y0=e.clientY;h0=A.h;ru.setPointerCapture(e.pointerId)};ru.onpointermove=e=>{if(y0===null)return;const v=Math.round(Math.max(130,Math.min(215,h0+(e.clientY-y0)/PX)));if(v!==A.h){A.h=v;place();$('#fg').innerHTML=bodySVG();$('#bm').textContent=bmiTxt()}};ru.onpointerup=ru.onpointercancel=()=>y0=null;
  ru.onwheel=e=>{e.preventDefault();A.h=Math.max(130,Math.min(215,A.h+(e.deltaY>0?-1:1)));place();$('#fg').innerHTML=bodySVG();$('#bm').textContent=bmiTxt()}};
 /* 4 · programme type: decides which questions follow */
 const I={both:QI.both,food:QI.food,fit:QI.fit};
-V.prog=()=>[`<h1>ماذا تريد من فِت شِف؟</h1><p class="qz-why">نختار الأسئلة التالية حسب جوابك، فلا نسألك ما لا يخصّك.</p>
- <div class="qz-ls">${opt(A.prog==='both',I.both,'أكل صحي ولياقة','خطة أكل وتمارين معًا، وهي الأفضل للنتيجة',"A.prog='both';render()")}${opt(A.prog==='food',I.food,'أكل صحي فقط','سعراتك ووجباتك اليومية',"A.prog='food';render()")}${opt(A.prog==='fit',I.fit,'لياقة فقط','تمارين على قدّك، في البيت أو النادي',"A.prog='fit';render()")}</div>`,nx(A.prog)];
+V.prog=()=>[`<h1>${L(`ماذا تريد من فِت شِف؟`,`What do you want from FitChef?`)}</h1><p class="qz-why">${L(`نختار الأسئلة التالية حسب جوابك، فلا نسألك ما لا يخصّك.`,`We choose the next questions from your answer, so we only ask what matters to you.`)}</p>
+ <div class="qz-ls">${opt(A.prog==='both',I.both,L('أكل صحي ولياقة','Healthy food and fitness'),L('خطة أكل وتمارين معًا، وهي الأفضل للنتيجة','A food and training plan together, the best for results'),"A.prog='both';render()")}${opt(A.prog==='food',I.food,L('أكل صحي فقط','Healthy food only'),L('سعراتك ووجباتك اليومية','Your daily calories and meals'),"A.prog='food';render()")}${opt(A.prog==='fit',I.fit,L('لياقة فقط','Fitness only'),L('تمارين على قدّك، في البيت أو النادي','Training that fits you, at home or at the gym'),"A.prog='fit';render()")}</div>`,nx(A.prog)];
 /* 5 · goal: up to 3 of 6; fitness people also pick the muscles to focus on */
-const GO=[['lose',QI.lose,'إنزال الوزن','نخفّض الدهون ونحافظ على العضل'],['muscle',QI.muscle,'بناء العضل','نزيد القوة والكتلة العضلية'],['shape',QI.shape,'تحسين شكل الجسم','نشدّ الجسم ونحسّن قوامه'],['energy',QI.energy,'أكل أفضل وطاقة أعلى','نثبّت الوزن ونحسّن العادات'],['health',QI.health,'البقاء بصحة جيدة','نحافظ على ما وصلت إليه'],['all',QI.all,'قليل من كل شيء','توازن بين الأكل والحركة والصحة']];
+const GO=()=>[['lose',QI.lose,L('إنزال الوزن','Lose weight'),L('نخفّض الدهون ونحافظ على العضل','We cut fat and keep muscle')],['muscle',QI.muscle,L('بناء العضل','Build muscle'),L('نزيد القوة والكتلة العضلية','We build strength and muscle mass')],['shape',QI.shape,L('تحسين شكل الجسم','Tone your body'),L('نشدّ الجسم ونحسّن قوامه','We firm and shape your body')],['energy',QI.energy,L('أكل أفضل وطاقة أعلى','Eat better, more energy'),L('نثبّت الوزن ونحسّن العادات','We hold your weight and build habits')],['health',QI.health,L('البقاء بصحة جيدة','Stay healthy'),L('نحافظ على ما وصلت إليه','We keep what you have reached')],['all',QI.all,L('قليل من كل شيء','A bit of everything'),L('توازن بين الأكل والحركة والصحة','A balance of food, movement and health')]];
 function tgGoal(k){const i=A.goals.indexOf(k);if(i>=0)A.goals.splice(i,1);else if(A.goals.length<3)A.goals.push(k);render()}
-const MUS=[['chest','الصدر'],['back','الظهر'],['sh','الأكتاف'],['arms','الذراعان'],['core','البطن'],['glute','الأرداف'],['legs','الفخذان'],['calf','السمانة']];
+const MUS=[['chest','الصدر','Chest'],['back','الظهر','Back'],['sh','الأكتاف','Shoulders'],['arms','الذراعان','Arms'],['core','البطن','Core'],['glute','الأرداف','Glutes'],['legs','الفخذان','Thighs'],['calf','السمانة','Calves']];
 function tgMus(k){if(k==='all'){A.mus=A.mus.includes('all')?[]:['all']}else{A.mus=A.mus.filter(x=>x!=='all');const i=A.mus.indexOf(k);i>=0?A.mus.splice(i,1):A.mus.push(k)}render()}
 /* the line body (blender/anatomy/line.py): lines drawn over flat fills painted from the group map, so the chosen muscles colour in */
 const LB={x:60,y:40,w:360,h:885},LBC={},LG=['','chest','back','sh','arms','core','glute','legs','legs','calf','legs'];
@@ -3233,108 +3234,116 @@ window.qzLine=el=>{const v=el.dataset.v,sel=new Set((el.dataset.on||'').split(',
  if(mus)c.onclick=e=>{const r=c.getBoundingClientRect(),x=Math.round((e.clientX-r.left)/r.width*LB.w)+LB.x,y=Math.round((e.clientY-r.top)/r.height*LB.h)+LB.y;let best=0;
   for(let dy=-6;dy<=6&&!best;dy+=2)for(let dx=-6;dx<=6;dx+=2){const k=o.id[((y+dy)*o.W+x+dx)*4];if(k&&k<240){best=k;break}}if(best)QZ.tgMus(LG[Math.round(best/20)])};
  el.replaceWith(c)}).catch(()=>{})};
-const lineImg=(v,mus,on)=>`<img class="qz-lb2" src="body/line_${v}.png" alt="${v==='f'?'الجسم من الأمام':'الجسم من الخلف'}" data-v="${v}" data-m="${mus?1:0}" data-on="${on||''}" onload="qzLine(this)">`;
+const lineImg=(v,mus,on)=>`<img class="qz-lb2" src="body/line_${v}.png" alt="${v==='f'?L('الجسم من الأمام','The body from the front'):L('الجسم من الخلف','The body from the back')}" data-v="${v}" data-m="${mus?1:0}" data-on="${on||''}" onload="qzLine(this)">`;
 function musSVG(back){const on=A.mus.includes('all')?MUS.map(m=>m[0]):A.mus;return lineImg(back?'b':'f',1,on.join(','))}
-V.goal=()=>[`<h1>ما هدفك؟</h1><p class="qz-why">اختر حتى ثلاثة أهداف، ونبني الخطة عليها.</p><span class="qz-cnt">${A.goals.length} من 3</span>
- <div class="qz-ls">${GO.map(([k,e,t,s])=>opt(A.goals.includes(k),e,t,s,`tgGoal('${k}')`,!A.goals.includes(k)&&A.goals.length>=3)).join('')}</div>
- ${fit()?`<p class="qz-lb">أي عضلات تريد التركيز عليها؟</p><p class="qz-why" style="margin:0">المس العضلة على الشكل، أو اختر «كل الجسم».</p>
- <div class="qz-ms"><div class="qz-mb"><small>من الأمام</small>${musSVG(0)}</div><div class="qz-mb"><small>من الخلف</small>${musSVG(1)}</div></div><p class="qz-cr">النموذج التشريحي: Z-Anatomy ‏(CC BY-SA 4.0)</p>
- <div class="qz-grid qz-g3"><button class="qz-cp qz-wide" aria-pressed="${A.mus.includes('all')}" onclick="with(QZ){tgMus('all')}">كل الجسم</button>${MUS.map(([k,n])=>`<button class="qz-cp" aria-pressed="${A.mus.includes(k)}" onclick="with(QZ){tgMus('${k}')}">${n}</button>`).join('')}</div>
- <div class="qz-tip"><b>لا تعرف أيها تحتاج؟</b> فحص InBody يبيّن أي عضلاتك أضعف من غيرها. يمكنك إضافته لاحقًا من «جسمي»، ونعدّل الخطة عليه.</div>`:''}`,nx(A.goals.length&&(!fit()||A.mus.length))];
+V.goal=()=>[`<h1>${L(`ما هدفك؟`,`What is your goal?`)}</h1><p class="qz-why">${L(`اختر حتى ثلاثة أهداف، ونبني الخطة عليها.`,`Choose up to three goals, and we build the plan on them.`)}</p><span class="qz-cnt">${L(`${A.goals.length} من 3`,`${A.goals.length} of 3`)}</span>
+ <div class="qz-ls">${GO().map(([k,e,t,s])=>opt(A.goals.includes(k),e,t,s,`tgGoal('${k}')`,!A.goals.includes(k)&&A.goals.length>=3)).join('')}</div>
+ ${fit()?`<p class="qz-lb">${L(`أي عضلات تريد التركيز عليها؟`,`Which muscles do you want to focus on?`)}</p><p class="qz-why" style="margin:0">${L(`المس العضلة على الشكل، أو اختر «كل الجسم».`,`Tap a muscle on the figure, or choose “Whole body”.`)}</p>
+ <div class="qz-ms"><div class="qz-mb"><small>${L('من الأمام','Front')}</small>${musSVG(0)}</div><div class="qz-mb"><small>${L('من الخلف','Back')}</small>${musSVG(1)}</div></div><p class="qz-cr">${L('النموذج التشريحي: Z-Anatomy ‏(CC BY-SA 4.0)','Anatomy model: Z-Anatomy (CC BY-SA 4.0)')}</p>
+ <div class="qz-grid qz-g3"><button class="qz-cp qz-wide" aria-pressed="${A.mus.includes('all')}" onclick="with(QZ){tgMus('all')}">${L('كل الجسم','Whole body')}</button>${MUS.map(([k,n,e])=>`<button class="qz-cp" aria-pressed="${A.mus.includes(k)}" onclick="with(QZ){tgMus('${k}')}">${L(n,e)}</button>`).join('')}</div>
+ <div class="qz-tip">${L('<b>لا تعرف أيها تحتاج؟</b> فحص InBody يبيّن أي عضلاتك أضعف من غيرها. يمكنك إضافته لاحقًا من «جسمي»، ونعدّل الخطة عليه.','<b>Not sure which you need?</b> An InBody scan shows which muscles are weaker than others. You can add one later in “My body”, and we adjust the plan to it.')}</div>`:''}`,nx(A.goals.length&&(!fit()||A.mus.length))];
 /* 6 · activity: four levels, each with its own little scene and steps */
-const ACT=[['sit','قليل الحركة','مكتب أو دراسة، وأغلب اليوم جالس','نحو 3,000 خطوة',14],['light','خفيف الحركة','مشي قليل أو أعمال البيت','نحو 6,000 خطوة',26],['active','نشيط','واقف أو متنقّل أغلب اليوم','نحو 9,000 خطوة',38],['very','نشيط جدًا','عمل بدني أو رياضة يومية','أكثر من 12,000 خطوة',50]];
-/* scenes in the flat two-tone style (26 Dec 2026, notes/day-test) */
-function actScene(k){const P='#A9C67A',P2='#8DAE5E',D='#4F6E26',D2='#3E5A1C',O='#E0712C',SK='#F1C7A5',SK2='#E2AF8A',HR='#5A3A2A',L='#D8CBB3',T='#EEF3E2';
- const ln=(pts,c,w)=>`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
- const shoe=(f,dir=1)=>`<ellipse cx="${f[0]+3*dir}" cy="${f[1]+1}" rx="7.5" ry="4" fill="${O}"/>`;
- const fig=p=>{const sh=[p.neck[0],p.neck[1]+5];return`${ln([p.hip,p.kB,p.fB],D2,11)}${shoe(p.fB)}${ln([sh,p.eB,p.hB],P2,8)}<circle cx="${p.hB[0]}" cy="${p.hB[1]}" r="4.6" fill="${SK2}"/>
-  ${ln([p.neck,p.hip],P,27)}${ln([p.hip,p.kF,p.fF],D,11)}${shoe(p.fF)}${p.item||''}${ln([sh,p.eF,p.hF],P,8)}<circle cx="${p.hF[0]}" cy="${p.hF[1]}" r="4.6" fill="${SK}"/>
-  <rect x="${p.neck[0]-3.5}" y="${p.neck[1]-12}" width="7" height="10" rx="3" fill="${SK2}"/><circle cx="${p.head[0]}" cy="${p.head[1]}" r="12" fill="${SK}"/>
-  <path d="M${p.head[0]-12.5} ${p.head[1]+1}c-1-11 6-17 14-16 7 .6 11 5 11 9-5-1-9-3-11-6-2 5-7 9-14 13z" fill="${HR}"/><circle cx="${p.head[0]+6}" cy="${p.head[1]+1}" r="1.5" fill="${HR}"/>`};
+const ACT_=[['sit','قليل الحركة','مكتب أو دراسة، وأغلب اليوم جالس','نحو 3,000 خطوة',14,'Mostly sitting','Desk or study, seated most of the day','About 3,000 steps'],['light','خفيف الحركة','مشي قليل أو أعمال البيت','نحو 6,000 خطوة',26,'Lightly active','Some walking or housework','About 6,000 steps'],['active','نشيط','واقف أو متنقّل أغلب اليوم','نحو 9,000 خطوة',38,'Active','On your feet or moving most of the day','About 9,000 steps'],['very','نشيط جدًا','عمل بدني أو رياضة يومية','أكثر من 12,000 خطوة',50,'Very active','Physical work or daily sport','Over 12,000 steps']],ACT={find:f=>ACT_.map(a=>[a[0],L(a[1],a[5]),L(a[2],a[6]),L(a[3],a[7]),a[4]]).find(f),map:f=>ACT_.map(a=>[a[0],L(a[1],a[5]),L(a[2],a[6]),L(a[3],a[7]),a[4]]).map(f)};
+/* «كيف يبدو يومك؟» scenes: the same person as the height and weight figure (Noor, 26 Dec 2026): real proportions,
+   shirt, sleeves, trousers, orange shoes, hair by sex, seen from the side and posed by joint angles. */
+function actScene(k){const P='#A9C67A',P2='#8DAE5E',P3='#7E9D52',D='#4F6E26',D2='#3E5A1C',O='#E0712C',SK='#F1C7A5',SK2='#E2AF8A',HR='#5A3A2A',L2='#D8CBB3',T='#EEF3E2',f=A.sex!=='m';
+ const R=Math.PI/180,at=(p,l,a)=>[p[0]+l*Math.sin(a*R),p[1]+l*Math.cos(a*R)],ln=(pts,c,w)=>`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+ const fig=q=>{const hip=q.hip,neck=at(hip,40,180-q.t),sh=at(neck,5,-q.t),head=at(neck,14,180-q.t),
+  leg=(a,b)=>{const kn=at(hip,30,a),ft=at(kn,30,b);return[kn,ft]},arm=(a,b)=>{const el=at(sh,21,a),hd=at(el,20,b);return[el,hd]},
+  [kb,fb]=leg(...q.lb),[kf,ff]=leg(...q.lf),[eb,hb]=arm(...q.ab),[ef,hf]=arm(...q.af),
+  shoe=p=>`<ellipse cx="${(p[0]+3).toFixed(1)}" cy="${(p[1]+1).toFixed(1)}" rx="7" ry="3.6" fill="${O}"/>`,
+  hx=head[0],hy=head[1],hair=f?`<g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) scale(.55) translate(0 -18)"><path d="M-18 16c0-12 8-17 18-17s18 5 18 17v18c0 4-3 6-6 6h-24c-3 0-6-2-6-6z" fill="${HR}"/></g>`:'';
+  return`${ln([hip,kb],D2,11)}${ln([kb,fb],D2,8.5)}${shoe(fb)}${ln([sh,eb,hb],P3,7)}<circle cx="${hb[0].toFixed(1)}" cy="${hb[1].toFixed(1)}" r="3.8" fill="${SK2}"/>
+  ${hair}${ln([at(neck,4,-q.t),at(hip,6,180-q.t)],P,22)}${ln([hip,at(hip,7,180-q.t)],D,20)}${ln([hip,kf],D,11)}${ln([kf,ff],D,8.5)}${shoe(ff)}${q.item?q.item(hf):''}
+  ${ln([sh,ef,hf],P2,7)}<circle cx="${hf[0].toFixed(1)}" cy="${hf[1].toFixed(1)}" r="3.8" fill="${SK}"/>
+  ${ln([neck,at(neck,6,180-q.t)],SK2,6)}<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="8.6" fill="${SK}"/>
+  <g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) scale(.55) translate(0 -18)">${f?`<path d="M-15.5 16c1-10 7-14 15.5-14s14.5 4 15.5 14c-7-1-12-4-15.5-9-3 5-8 8-15.5 9z" fill="${HR}"/>`:`<path d="M-16 17c-1-12 6-17 16-17s17 5 16 15c-7 0-13-2-17-7-3 5-8 8-15 9z" fill="${HR}"/>`}</g>`};
  const ground=`<ellipse cx="120" cy="134" rx="70" ry="5" fill="#E9DFCC"/>`;
- const sp=(n,x,y)=>Array.from({length:n},(_,i)=>`<path d="M${x-i*4} ${y+i*11}h${-18+i*4}" stroke="${L}" stroke-width="3.2" stroke-linecap="round"/>`).join('');
+ const sp=(n,x,y)=>Array.from({length:n},(_,i)=>`<path d="M${x-i*4} ${y+i*11}h${-18+i*4}" stroke="${L2}" stroke-width="3.2" stroke-linecap="round"/>`).join('');
  let b;
  if(k==='sit')b=`<circle cx="120" cy="78" r="58" fill="${T}"/>${ground}
-  <path d="M64 70v34M64 102h34M90 102v30M74 102l-6 30M94 104l4 28" stroke="#C9B99F" stroke-width="5" stroke-linecap="round"/>
-  <rect x="122" y="84" width="74" height="6" rx="3" fill="#C9B99F"/><path d="M130 90v42M188 90v42" stroke="#C9B99F" stroke-width="5" stroke-linecap="round"/>
-  <path d="M150 84l6-24h26l-4 24z" fill="${D}"/><circle cx="168" cy="72" r="2.4" fill="${P}"/><rect x="186" y="72" width="8" height="12" rx="2" fill="${O}"/>
-  ${fig({head:[86,40],neck:[88,56],hip:[86,96],kB:[112,98],fB:[114,128],kF:[118,99],fF:[120,129],eB:[100,82],hB:[124,80],eF:[104,84],hF:[128,82]})}`;
+  <path d="M66 62v40M66 102h32M92 102v30M70 102l-4 30" stroke="#C9B99F" stroke-width="5" stroke-linecap="round"/>
+  <rect x="120" y="86" width="76" height="6" rx="3" fill="#C9B99F"/><path d="M190 92v40" stroke="#C9B99F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M146 86l6-22h26l-4 22z" fill="${D}"/><circle cx="163" cy="75" r="2.4" fill="${P}"/><rect x="184" y="74" width="8" height="12" rx="2" fill="${O}"/>
+  ${fig({hip:[84,97],t:4,lb:[88,-2],lf:[92,2],ab:[35,96],af:[42,98]})}`;
  else if(k==='light')b=`<circle cx="120" cy="78" r="58" fill="${T}"/>${ground}
-  <g fill="#D8CBB3">${[[58,128],[72,131]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="2.2"/>`).join('')}</g>
-  ${fig({head:[118,40],neck:[118,56],hip:[117,96],kB:[110,114],fB:[104,129],kF:[124,114],fF:[130,130],eB:[110,78],hB:[106,94],eF:[126,78],hF:[134,96],
-   item:''})}<path d="M129 101h14l-2 18h-10z" fill="${O}"/><path d="M132 101c0-4 2-6 4-6s4 2 4 6" stroke="${D}" stroke-width="2" fill="none"/><circle cx="134" cy="96" r="4.6" fill="${SK}"/>
-  <path d="M168 116c-2-10 4-16 10-18-1 7-4 13-10 18zM168 116c4-8 2-14-4-18-2 7 0 13 4 18z" fill="${P}"/><path d="M168 132v-16" stroke="${D}" stroke-width="2.5"/>`;
- else if(k==='active')b=`<circle cx="120" cy="78" r="58" fill="${T}"/>${ground}${sp(2,78,70)}
-  ${fig({head:[124,39],neck:[122,55],hip:[115,94],kB:[104,112],fB:[94,128],kF:[128,111],fF:[140,129],eB:[108,74],hB:[100,88],eF:[132,72],hF:[144,78]})}
-  <rect x="140" y="66" width="16" height="20" rx="2.5" fill="#FFFAF1" stroke="${D}" stroke-width="2.4"/><path d="M144 73h8M144 78h6" stroke="${P2}" stroke-width="2"/><rect x="145" y="63" width="6" height="4" rx="1.5" fill="${O}"/>
-  <circle cx="144" cy="80" r="4.6" fill="${SK}"/>`;
- else b=`<circle cx="120" cy="74" r="58" fill="${T}"/><ellipse cx="116" cy="134" rx="40" ry="4.5" fill="#E9DFCC"/>${sp(3,74,58)}
-  ${fig({head:[134,34],neck:[130,50],hip:[116,88],kB:[100,104],fB:[82,112],kF:[138,96],fF:[134,118],eB:[112,66],hB:[100,78],eF:[142,66],hF:[154,56]})}
-  <path d="M150 30c-2 3-3 5-3 6.5a3 3 0 0 0 6 0c0-1.5-1-3.5-3-6.5z" fill="#7FB3D5"/>`;
+  <g fill="#D8CBB3"><ellipse cx="62" cy="128" rx="4" ry="2.2"/><ellipse cx="76" cy="131" rx="4" ry="2.2"/></g>
+  ${fig({hip:[118,74],t:3,lb:[-17,-28],lf:[20,6],ab:[18,30],af:[-14,-6],item:h=>`<path d="M${h[0]-6} ${h[1]+5}h14l-2 17h-10z" fill="${O}"/><path d="M${h[0]-3} ${h[1]+5}c0-4 2-6 4-6s4 2 4 6" stroke="${D}" stroke-width="2" fill="none"/>`})}
+  <path d="M172 116c-2-10 4-16 10-18-1 7-4 13-10 18zM172 116c4-8 2-14-4-18-2 7 0 13 4 18z" fill="${P}"/><path d="M172 132v-16" stroke="${D}" stroke-width="2.5"/>`;
+ else if(k==='active')b=`<circle cx="120" cy="78" r="58" fill="${T}"/>${ground}${sp(2,80,62)}
+  ${fig({hip:[116,76],t:8,lb:[-26,-44],lf:[30,10],ab:[-32,-14],af:[30,95],item:h=>`<rect x="${h[0]-1}" y="${h[1]-14}" width="15" height="19" rx="2.5" fill="#FFFAF1" stroke="${D}" stroke-width="2.3"/><path d="M${h[0]+3} ${h[1]-7}h7M${h[0]+3} ${h[1]-2.5}h5" stroke="${P2}" stroke-width="2"/><rect x="${h[0]+4}" y="${h[1]-17}" width="6" height="4" rx="1.5" fill="${O}"/>`})}`;
+ else b=`<circle cx="120" cy="74" r="58" fill="${T}"/><ellipse cx="116" cy="134" rx="40" ry="4.5" fill="#E9DFCC"/>${sp(3,76,50)}
+  ${fig({hip:[114,82],t:18,lb:[-30,-112],lf:[64,-6],ab:[50,150],af:[-42,48]})}
+  <path d="M150 22c-2 3-3 5-3 6.5a3 3 0 0 0 6 0c0-1.5-1-3.5-3-6.5z" fill="#7FB3D5"/>`;
  return`<svg viewBox="0 0 240 150" aria-hidden="true">${b}</svg>`}
-V.act=()=>{const a=ACT.find(x=>x[0]===A.act);return[`<h1>كيف يبدو يومك عادةً؟</h1><p class="qz-why">من غير التمرين. يساعدنا على حساب ما يحرقه جسمك كل يوم.</p>
- <div class="qz-av"><div class="qz-scn">${actScene(A.act||'sit')}<b>${a?a[1]:'اختر مستواك'}</b><small>${a?a[2]:'المس العمود الأقرب ليومك'}</small></div>
+V.act=()=>{const a=ACT.find(x=>x[0]===A.act);return[`<h1>${L(`كيف يبدو يومك عادةً؟`,`What does a usual day look like?`)}</h1><p class="qz-why">${L(`من غير التمرين. يساعدنا على حساب ما يحرقه جسمك كل يوم.`,`Not counting training. It helps us work out what your body burns each day.`)}</p>
+ <div class="qz-av"><div class="qz-scn">${actScene(A.act||'sit')}<b>${a?a[1]:L('اختر مستواك','Choose your level')}</b><small>${a?a[2]:L('المس العمود الأقرب ليومك','Tap the bar closest to your day')}</small></div>
  <div class="qz-lvl">${ACT.map(([k,t,,,h])=>`<button aria-pressed="${A.act===k}" onclick="with(QZ){A.act='${k}';render()}"><i style="height:${h}px"></i>${t}</button>`).join('')}</div>
- ${a?`<div class="qz-stp">${QI.steps}${a[3]} في اليوم</div>`:''}</div>`,nx(A.act)]};
+ ${a?`<div class="qz-stp">${QI.steps}${a[3]}${L(' في اليوم',' a day')}</div>`:''}</div>`,nx(A.act)]};
 /* 7 · women only: pregnancy, breastfeeding, the cycle */
-/* a woman seen from the side, in the flat two-tone style of the day scenes; the belly grows gently from month 3 (26 Dec 2026) */
-function pregSVG(m){const P='#A9C67A',P2='#8DAE5E',D='#4F6E26',D2='#3E5A1C',O='#E0712C',SK='#F1C7A5',SK2='#E2AF8A',HR='#5A3A2A',T='#EEF3E2';
- const t=Math.max(0,(m-2)/7),bx=56+7*t,br=5+11*t,bry=7+9*t,ln=(p,c,w)=>`<path d="M${p.map(q=>q.join(' ')).join(' L')}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
- const hand=[bx+br*.55,84-bry*.15];
- return`<svg viewBox="0 0 110 150" aria-hidden="true"><circle cx="55" cy="78" r="46" fill="${T}"/><ellipse cx="54" cy="142" rx="24" ry="3.5" fill="#E9DFCC"/>
- ${ln([[50,92],[49,116],[47,138]],D2,10)}<ellipse cx="50" cy="139" rx="7" ry="3.6" fill="${O}"/>
- ${ln([[52,58],[47,74],[44,88]],P2,7.5)}
- ${ln([[52,50],[50,92]],P,24)}
- ${ln([[53,92],[55,116],[56,138]],D,10)}<ellipse cx="59" cy="139" rx="7" ry="3.6" fill="${O}"/>${t>0?`<ellipse cx="${bx}" cy="82" rx="${br}" ry="${bry}" fill="${P}"/><path d="M${bx-br*.1} ${82-bry*.62}a${br*.7} ${bry*.7} 0 0 1 ${br*.62} ${bry*.4}" stroke="#C3DA9E" stroke-width="2.4" stroke-linecap="round" fill="none"/>`:''}
- ${ln([[54,56],[51,72],hand],P,7.5)}<circle cx="${hand[0]}" cy="${hand[1]}" r="4.4" fill="${SK}"/>
- <rect x="51" y="35" width="7" height="10" rx="3" fill="${SK2}"/><circle cx="56" cy="28" r="12" fill="${SK}"/>
- <path d="M44 30c-2-12 6-18 14-17 6 .5 10 4 11 8-6 0-11-2-14-5-2 6-6 11-11 14z" fill="${HR}"/><circle cx="41" cy="20" r="6.5" fill="${HR}"/><circle cx="62" cy="28" r="1.5" fill="${HR}"/>
- </svg>`}
+/* the pregnant woman: the same person as the height and weight figure (Noor, 26 Dec 2026), seen from the side,
+   one hand on her belly, which shows gently from month 3 and stays modest at month 9 */
+function pregSVG(m){const P='#A9C67A',P2='#8DAE5E',P3='#7E9D52',D='#4F6E26',D2='#3E5A1C',O='#E0712C',SK='#F1C7A5',SK2='#E2AF8A',HR='#5A3A2A',T='#EEF3E2';
+ const R=Math.PI/180,at=(p,l,a)=>[p[0]+l*Math.sin(a*R),p[1]+l*Math.cos(a*R)],ln=(pts,c,w)=>`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+ const t=Math.max(0,(m-2)/7),hip=[52,80],neck=at(hip,40,180-(-2)),sh=at(neck,5,-2),head=at(neck,14,182),
+  leg=(a,b)=>{const kn=at(hip,30,a),ft=at(kn,30,b);return[kn,ft]},[kb,fb]=leg(-4,-2),[kf,ff]=leg(5,1),
+  eb=at(sh,21,-6),hb=at(eb,20,-4),brx=3+10*t,bry=6+8.5*t,bx=60+brx*.55,by=hip[1]-15,hf=[bx+brx*.35,by-bry*.25],ef=at(sh,21,6),
+  shoe=p=>`<ellipse cx="${(p[0]+3).toFixed(1)}" cy="${(p[1]+1).toFixed(1)}" rx="7" ry="3.6" fill="${O}"/>`,
+  hg=(d)=>`<g transform="translate(${head[0].toFixed(1)} ${head[1].toFixed(1)}) scale(.55) translate(0 -18)">${d}</g>`;
+ return`<svg viewBox="0 0 110 150" aria-hidden="true"><circle cx="55" cy="80" r="46" fill="${T}"/><ellipse cx="56" cy="142" rx="26" ry="3.5" fill="#E9DFCC"/>
+ ${ln([hip,kb],D2,11)}${ln([kb,fb],D2,8.5)}${shoe(fb)}${ln([sh,eb,hb],P3,7)}<circle cx="${hb[0].toFixed(1)}" cy="${hb[1].toFixed(1)}" r="3.8" fill="${SK2}"/>
+ ${hg(`<path d="M-18 16c0-12 8-17 18-17s18 5 18 17v18c0 4-3 6-6 6h-24c-3 0-6-2-6-6z" fill="${HR}"/>`)}
+ ${ln([at(neck,4,2),at(hip,6,182)],P,22)}${ln([hip,at(hip,7,182)],D,20)}${ln([hip,kf],D,11)}${ln([kf,ff],D,8.5)}${shoe(ff)}
+ ${t>0?`<ellipse cx="${bx.toFixed(1)}" cy="${by}" rx="${brx.toFixed(1)}" ry="${bry.toFixed(1)}" fill="${P}"/><path d="M${(bx-brx*.05).toFixed(1)} ${(by-bry*.62).toFixed(1)}a${(brx*.7).toFixed(1)} ${(bry*.7).toFixed(1)} 0 0 1 ${(brx*.62).toFixed(1)} ${(bry*.4).toFixed(1)}" stroke="#C3DA9E" stroke-width="2.2" stroke-linecap="round" fill="none"/>`:''}
+ ${ln([sh,ef,hf],P2,7)}<circle cx="${hf[0].toFixed(1)}" cy="${hf[1].toFixed(1)}" r="3.8" fill="${SK}"/>
+ ${ln([neck,at(neck,6,182)],SK2,6)}<circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="8.6" fill="${SK}"/>
+ ${hg(`<path d="M-15.5 16c1-10 7-14 15.5-14s14.5 4 15.5 14c-7-1-12-4-15.5-9-3 5-8 8-15.5 9z" fill="${HR}"/>`)}</svg>`}
 function calendar(){const base=new Date();const mo=A.calM??base.getMonth(),yr=A.calY??base.getFullYear();const f=new Date(yr,mo,1),n=new Date(yr,mo+1,0).getDate(),lead=f.getDay();
  const key=d=>`${yr}-${mo+1}-${d}`;const pr=predict();let g='';for(let i=0;i<lead;i++)g+='<i></i>';
  for(let d=1;d<=n;d++){const k=key(d),dt=new Date(yr,mo,d),fut=dt>base;const cl=A.per[0]===k?'qz-a':A.per[1]===k?'qz-b':pr&&pr.k===k?'qz-p':'';g+=`<button class="${cl}" ${fut&&cl!=='qz-p'?'disabled':''} onclick="with(QZ){pick('${k}')}">${d}</button>`}
- return`<div class="qz-cal"><div class="qz-mh"><button onclick="with(QZ){calMv(1)}">›</button><span>${MONTHS[mo]} ${yr}</span><button onclick="with(QZ){calMv(-1)}" ${mo===base.getMonth()&&yr===base.getFullYear()?'disabled style=opacity:.3':''}>‹</button></div>
- <div class="qz-g">${['أحد','إثن','ثلا','أرب','خمي','جمع','سبت'].map(x=>`<span>${x}</span>`).join('')}${g}</div>
- <div class="qz-lg2"><span><i style="background:#E0712C"></i>بداية آخر دورة</span><span><i style="background:#F2B48C"></i>بداية الدورة التي قبلها</span><span><i style="box-shadow:inset 0 0 0 2px #E0712C"></i>المتوقّعة</span></div></div>`}
+ return`<div class="qz-cal"><div class="qz-mh"><button onclick="with(QZ){calMv(1)}">${L('›','‹')}</button><span>${MONTHS()[mo]} ${yr}</span><button onclick="with(QZ){calMv(-1)}" ${mo===base.getMonth()&&yr===base.getFullYear()?'disabled style=opacity:.3':''}>${L('‹','›')}</button></div>
+ <div class="qz-g">${L(['أحد','إثن','ثلا','أرب','خمي','جمع','سبت'],['Sun','Mon','Tue','Wed','Thu','Fri','Sat']).map(x=>`<span>${x}</span>`).join('')}${g}</div>
+ <div class="qz-lg2"><span><i style="background:#E0712C"></i>${L(`بداية آخر دورة`,`Last period started`)}</span><span><i style="background:#F2B48C"></i>${L(`بداية الدورة التي قبلها`,`The one before`)}</span><span><i style="box-shadow:inset 0 0 0 2px #E0712C"></i>${L('المتوقّعة','Expected')}</span></div></div>`}
 function calMv(d){const base=new Date();let m=(A.calM??base.getMonth())-d,y=A.calY??base.getFullYear();if(m<0){m=11;y--}if(m>11){m=0;y++}A.calM=m;A.calY=y;render()}
 function pick(k){if(A.per.includes(k))A.per=A.per.filter(x=>x!==k);else{A.per=[...A.per,k].map(s=>[s,new Date(...s.split('-').map((v,i)=>i===1?v-1:+v))]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])}render()}
 function predict(){if(A.per.length<2)return null;const [a,b]=A.per.map(s=>new Date(...s.split('-').map((v,i)=>i===1?v-1:+v)));const len=Math.round((a-b)/864e5);if(len<20||len>45)return{bad:len};const n=new Date(a.getTime()+len*864e5);return{len,d:n,k:`${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`}}
-V.women=()=>{const p=predict();return[`<h1>صحتك كامرأة</h1><p class="qz-why">الحمل والرضاعة والدورة تغيّر ما تحتاجينه من أكل، وما يناسبك من تمرين.</p>
- <div class="qz-ls">${opt(A.wm==='preg',QI.preg,'حامل','نعدّل الأكل والتمارين حسب شهر الحمل',"A.wm='preg';render()")}${opt(A.wm==='feed',QI.feed,'مرضع','جسمك يحتاج سعرات وماءً أكثر',"A.wm='feed';render()")}${opt(A.wm==='none',QI.flower,'لا هذا ولا ذاك','',"A.wm='none';render()")}</div>
- ${A.wm==='preg'?`<div class="qz-pg">${pregSVG(A.preg)}<div class="qz-mo"><b>في الشهر ${A.preg}</b><small style="color:var(--mute)">اختاري الشهر، ويتغيّر الشكل معه.</small><div class="qz-mos">${[1,2,3,4,5,6,7,8,9].map(m=>`<button aria-pressed="${A.preg===m}" onclick="with(QZ){A.preg=${m};render()}">${m}</button>`).join('')}</div></div></div>`:''}
- ${A.wm==='none'?`<button class="qz-op" aria-pressed="${A.cyc}" onclick="with(QZ){A.cyc=!A.cyc;render()}"><span class="qz-ic">${QI.cal}</span><span class="qz-t"><b>تابعي دورتك الشهرية</b><small>نتوقّع موعدها، ونخفّف التمرين فيها، ونفسّر لك ارتفاع الوزن المؤقت.</small></span><span class="qz-tk">${A.cyc?tick:''}</span></button>
- ${A.cyc?`<p class="qz-lb">اختاري يوم بداية آخر دورتين</p>${calendar()}${p&&!p.bad?`<div class="qz-prd">طول دورتك نحو <b>${p.len} يومًا</b>. نتوقّع الدورة القادمة في <b>${p.d.getDate()} ${MONTHS[p.d.getMonth()]}</b>، ونذكّرك قبلها بيومين.</div>`:p&&p.bad?`<div class="qz-prd">بين التاريخين ${p.bad} يومًا، وهذا غير معتاد. تأكّدي منهما، أو تخطّي الآن.</div>`:''}`:''}`:''}`,nx(A.wm!=='none'||!A.cyc||A.per.length===2||A.per.length===0)]};
+V.women=()=>{const p=predict();return[`<h1>${L(`صحتك كامرأة`,`Your health as a woman`)}</h1><p class="qz-why">${L(`الحمل والرضاعة والدورة تغيّر ما تحتاجينه من أكل، وما يناسبك من تمرين.`,`Pregnancy, breastfeeding and your cycle change the food you need and the training that suits you.`)}</p>
+ <div class="qz-ls">${opt(A.wm==='preg',QI.preg,L('حامل','Pregnant'),L('نعدّل الأكل والتمارين حسب شهر الحمل','We adjust food and training to your month'),"A.wm='preg';render()")}${opt(A.wm==='feed',QI.feed,L('مرضع','Breastfeeding'),L('جسمك يحتاج سعرات وماءً أكثر','Your body needs more calories and water'),"A.wm='feed';render()")}${opt(A.wm==='none',QI.flower,L('لا هذا ولا ذاك','Neither'),'',"A.wm='none';render()")}</div>
+ ${A.wm==='preg'?`<div class="qz-pg">${pregSVG(A.preg)}<div class="qz-mo"><b>${L(`في الشهر ${A.preg}`,`Month ${A.preg}`)}</b><small style="color:var(--mute)">${L(`اختاري الشهر، ويتغيّر الشكل معه.`,`Choose the month, and the figure changes with it.`)}</small><div class="qz-mos">${[1,2,3,4,5,6,7,8,9].map(m=>`<button aria-pressed="${A.preg===m}" onclick="with(QZ){A.preg=${m};render()}">${m}</button>`).join('')}</div></div></div>`:''}
+ ${A.wm==='none'?`<button class="qz-op" aria-pressed="${A.cyc}" onclick="with(QZ){A.cyc=!A.cyc;render()}"><span class="qz-ic">${QI.cal}</span><span class="qz-t"><b>${L(`تابعي دورتك الشهرية`,`Track your cycle`)}</b><small>${L(`نتوقّع موعدها، ونخفّف التمرين فيها، ونفسّر لك ارتفاع الوزن المؤقت.`,`We predict it, ease training during it, and explain the short rise in weight.`)}</small></span><span class="qz-tk">${A.cyc?tick:''}</span></button>
+ ${A.cyc?`<p class="qz-lb">${L(`اختاري يوم بداية آخر دورتين`,`Choose the start day of your last two periods`)}</p>${calendar()}${p&&!p.bad?`<div class="qz-prd">${L(`طول دورتك نحو <b>${p.len} يومًا</b>. نتوقّع الدورة القادمة في <b>${p.d.getDate()} ${MONTHS()[p.d.getMonth()]}</b>، ونذكّرك قبلها بيومين.`,`Your cycle is about <b>${p.len} days</b>. We expect the next period on <b>${MONTHS()[p.d.getMonth()]} ${p.d.getDate()}</b>, and remind you two days before.`)}</div>`:p&&p.bad?`<div class="qz-prd">${L(`بين التاريخين ${p.bad} يومًا، وهذا غير معتاد. تأكّدي منهما، أو تخطّي الآن.`,`There are ${p.bad} days between the two dates, which is unusual. Check them, or skip for now.`)}</div>`:''}`:''}`:''}`,nx(A.wm!=='none'||!A.cyc||A.per.length===2||A.per.length===0)]};
 /* 8 · health: where it hurts, illnesses, medicines */
-const PTS=[['neck','الرقبة',240,178,0],['shL','الكتف',330,226,0],['shR','الكتف',150,226,0],['elbL','المرفق',358,348,0],['elbR','المرفق',122,348,0],['wrL','الرسغ',382,470,0],['wrR','الرسغ',98,470,0],['hipL','الورك',292,486,0],['hipR','الورك',188,486,0],['kneL','الركبة',274,700,0],['kneR','الركبة',206,700,0],['ankL','الكاحل',280,878,0],['ankR','الكاحل',200,878,0],
- ['ub','أعلى الظهر',240,335,1],['lb','أسفل الظهر',240,432,1],['bshL','لوح الكتف',192,270,1],['bshR','لوح الكتف',288,270,1]];
+const PTS=[['neck','الرقبة',240,178,0,'Neck'],['shL','الكتف',330,226,0,'Shoulder'],['shR','الكتف',150,226,0,'Shoulder'],['elbL','المرفق',358,348,0,'Elbow'],['elbR','المرفق',122,348,0,'Elbow'],['wrL','الرسغ',382,470,0,'Wrist'],['wrR','الرسغ',98,470,0,'Wrist'],['hipL','الورك',292,486,0,'Hip'],['hipR','الورك',188,486,0,'Hip'],['kneL','الركبة',274,700,0,'Knee'],['kneR','الركبة',206,700,0,'Knee'],['ankL','الكاحل',280,878,0,'Ankle'],['ankR','الكاحل',200,878,0,'Ankle'],
+ ['ub','أعلى الظهر',240,335,1,'Upper back'],['lb','أسفل الظهر',240,432,1,'Lower back'],['bshL','لوح الكتف',192,270,1,'Shoulder blade'],['bshR','لوح الكتف',288,270,1,'Shoulder blade']];
 function tgPain(k){const i=A.pain.indexOf(k);i>=0?A.pain.splice(i,1):A.pain.push(k);render()}
 function painSVG(back){const v=back?'b':'f',mir=k=>back?k.replace(/L$/,'#').replace(/R$/,'L').replace('#','R'):k;
- return`<div class="qz-lw">${lineImg(v,0)}${PTS.filter(p=>back?(p[4]===1||['neck','hipL','hipR','kneL','kneR','ankL','ankR'].includes(p[0])):p[4]===0).map(([k0,n,x,y])=>{const k=back&&k0!=='neck'&&!/^b|^ub|^lb/.test(k0)?mir(k0):k0;return`<button class="qz-pd${A.pain.includes(k)?' qz-on':''}" style="left:${(x-LB.x)/LB.w*100}%;top:${(y-LB.y)/LB.h*100}%" aria-pressed="${A.pain.includes(k)}" aria-label="${n}" title="${n}" onclick="with(QZ){tgPain('${k}')}"></button>`}).join('')}</div>`}
+ return`<div class="qz-lw">${lineImg(v,0)}${PTS.filter(p=>back?(p[4]===1||['neck','hipL','hipR','kneL','kneR','ankL','ankR'].includes(p[0])):p[4]===0).map(([k0,na,x,y,b,ne])=>{const n=L(na,ne);const k=back&&k0!=='neck'&&!/^b|^ub|^lb/.test(k0)?mir(k0):k0;return`<button class="qz-pd${A.pain.includes(k)?' qz-on':''}" style="left:${(x-LB.x)/LB.w*100}%;top:${(y-LB.y)/LB.h*100}%" aria-pressed="${A.pain.includes(k)}" aria-label="${n}" title="${n}" onclick="with(QZ){tgPain('${k}')}"></button>`}).join('')}</div>`}
+const ILLE={'السكري':'Diabetes','ضغط الدم':'High blood pressure','أمراض القلب':'Heart disease','الغدة الدرقية':'Thyroid','الربو':'Asthma','الكوليسترول':'Cholesterol','تكيّس المبايض':'PCOS','أخرى':'Other'};
 const ILLx=()=>['السكري','ضغط الدم','أمراض القلب','الغدة الدرقية','الربو','الكوليسترول',...(()=>A.sex==='f'?['تكيّس المبايض']:[])(),'أخرى'];
-const MEDx=()=>[['cort','الكورتيزون',1],['ins','الإنسولين أو أدوية السكري',1],['dep','أدوية الاكتئاب أو القلق',1],['thy','أدوية الغدة',0],...(()=>A.sex==='f'?[['pill','حبوب منع الحمل',1]]:[])(),['bp','أدوية الضغط',0]];
+const MEDx=()=>[['cort',L('الكورتيزون','Cortisone'),1],['ins',L('الإنسولين أو أدوية السكري','Insulin or diabetes medicine'),1],['dep',L('أدوية الاكتئاب أو القلق','Depression or anxiety medicine'),1],['thy',L('أدوية الغدة','Thyroid medicine'),0],...(()=>A.sex==='f'?[['pill',L('حبوب منع الحمل','The pill'),1]]:[])(),['bp',L('أدوية الضغط','Blood pressure medicine'),0]];
 function tg(arr,k){const a=A[arr],i=a.indexOf(k);if(k==='none'){A[arr]=a.includes('none')?[]:['none']}else{A[arr]=a.filter(x=>x!=='none');i>=0?A[arr].splice(A[arr].indexOf(k),1):A[arr].push(k)}render()}
-V.health=()=>{const names=[...new Set(A.pain.map(k=>PTS.find(p=>p[0]===k)[1]))];const wg=A.med.filter(k=>MEDx().find(m=>m[0]===k)?.[2]);return[`<h1>هل عندك ما يؤثّر على خطتك؟</h1><p class="qz-why">نختار التمارين ونحسب الأكل على أساسه. تخطَّ ما لا يخصّك.</p>
- <p class="qz-lb">أين تشعر بألم؟</p><div class="qz-pm2"><div class="qz-mb"><small>من الأمام</small>${painSVG(0)}</div><div class="qz-mb"><small>من الخلف</small>${painSVG(1)}</div></div><p class="qz-cr">النموذج التشريحي: Z-Anatomy ‏(CC BY-SA 4.0)</p>
- <div class="qz-picked">${names.length?`نتجنّب ما يضغط على: <b>${names.join('، ')}</b>`:'المس مكان الألم إن وُجد.'}</div>
- <p class="qz-lb">أمراض عندك</p><div class="qz-grid">${ILLx().map(n=>`<button class="qz-cp" aria-pressed="${A.ill.includes(n)}" onclick="with(QZ){tg('ill','${n}')}">${n}</button>`).join('')}<button class="qz-cp qz-wide" aria-pressed="${A.ill.includes('none')}" onclick="with(QZ){tg('ill','none')}">لا شيء</button></div>
- <p class="qz-lb">أدوية تأخذها بانتظام</p><div class="qz-grid">${MEDx().map(([k,n])=>`<button class="qz-cp" aria-pressed="${A.med.includes(k)}" onclick="with(QZ){tg('med','${k}')}">${n}</button>`).join('')}<button class="qz-cp qz-wide" aria-pressed="${A.med.includes('none')}" onclick="with(QZ){tg('med','none')}">لا شيء</button></div>
- ${wg.length?`<div class="qz-tip"><b>معلومة لك:</b> هذا النوع من الأدوية قد يزيد الوزن أو يبطئ نزوله. نأخذه في حسابنا، فلا تقلق إن كان النزول أبطأ.</div>`:''}
- ${A.ill.some(x=>['السكري','أمراض القلب','ضغط الدم'].includes(x))?`<div class="qz-tip"><b>للأمان:</b> نخفّف شدّة التمارين في البداية. استشر طبيبك قبل أي تغيير كبير في أكلك أو تمرينك.</div>`:''}`,nx(true)]};
+V.health=()=>{const names=[...new Set(A.pain.map(k=>{const p=PTS.find(p=>p[0]===k);return L(p[1],p[5])}))];const wg=A.med.filter(k=>MEDx().find(m=>m[0]===k)?.[2]);return[`<h1>${L(`هل عندك ما يؤثّر على خطتك؟`,`Anything that affects your plan?`)}</h1><p class="qz-why">${L(`نختار التمارين ونحسب الأكل على أساسه. تخطَّ ما لا يخصّك.`,`We choose the training and work out the food around it. Skip what does not apply.`)}</p>
+ <p class="qz-lb">${L(`أين تشعر بألم؟`,`Where do you feel pain?`)}</p><div class="qz-pm2"><div class="qz-mb"><small>${L('من الأمام','Front')}</small>${painSVG(0)}</div><div class="qz-mb"><small>${L('من الخلف','Back')}</small>${painSVG(1)}</div></div><p class="qz-cr">${L('النموذج التشريحي: Z-Anatomy ‏(CC BY-SA 4.0)','Anatomy model: Z-Anatomy (CC BY-SA 4.0)')}</p>
+ <div class="qz-picked">${names.length?L(`نتجنّب ما يضغط على: <b>${names.join('، ')}</b>`,`We avoid strain on: <b>${names.join(', ')}</b>`):L('المس مكان الألم إن وُجد.','Tap where it hurts, if anywhere.')}</div>
+ <p class="qz-lb">${L(`أمراض عندك`,`Conditions you have`)}</p><div class="qz-grid">${ILLx().map(n=>`<button class="qz-cp" aria-pressed="${A.ill.includes(n)}" onclick="with(QZ){tg('ill','${n}')}">${L(n,ILLE[n])}</button>`).join('')}<button class="qz-cp qz-wide" aria-pressed="${A.ill.includes('none')}" onclick="with(QZ){tg('ill','none')}">${L('لا شيء','None')}</button></div>
+ <p class="qz-lb">${L(`أدوية تأخذها بانتظام`,`Medicines you take regularly`)}</p><div class="qz-grid">${MEDx().map(([k,n])=>`<button class="qz-cp" aria-pressed="${A.med.includes(k)}" onclick="with(QZ){tg('med','${k}')}">${n}</button>`).join('')}<button class="qz-cp qz-wide" aria-pressed="${A.med.includes('none')}" onclick="with(QZ){tg('med','none')}">${L('لا شيء','None')}</button></div>
+ ${wg.length?`<div class="qz-tip">${L('<b>معلومة لك:</b> هذا النوع من الأدوية قد يزيد الوزن أو يبطئ نزوله. نأخذه في حسابنا، فلا تقلق إن كان النزول أبطأ.','<b>Good to know:</b> this kind of medicine can add weight or slow its loss. We count it in, so do not worry if progress is slower.')}</div>`:''}
+ ${A.ill.some(x=>['السكري','أمراض القلب','ضغط الدم'].includes(x))?`<div class="qz-tip">${L('<b>للأمان:</b> نخفّف شدّة التمارين في البداية. استشر طبيبك قبل أي تغيير كبير في أكلك أو تمرينك.','<b>To be safe:</b> we start training gently. Ask your doctor before any big change to your food or training.')}</div>`:''}`,nx(true)]};
 /* 9 · fitness: which days (the week starts on Sunday) and how long */
-const DN=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const DN_=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],DNE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function tgDay(i){const k=A.days.indexOf(i);k>=0?A.days.splice(k,1):A.days.push(i);A.days.sort();render()}
-function clock(){const m=A.min,f=m/90,R=56,C=2*Math.PI*R;return`<svg viewBox="0 0 150 150" id="clk"><circle cx="75" cy="75" r="${R}" fill="none" stroke="#F3ECDD" stroke-width="16"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#7FA544" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 75 75)"/>${[0,15,30,45,60,75].map(v=>{const a=v/90*2*Math.PI-Math.PI/2;return`<circle cx="${75+R*Math.cos(a)}" cy="${75+R*Math.sin(a)}" r="2" fill="#fff"/>`}).join('')}<text x="75" y="80" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="30" fill="#3B2E22">${m}</text><text x="75" y="100" text-anchor="middle" font-family="Alexandria" font-weight="600" font-size="12" fill="#7A6B58">دقيقة</text></svg>`}
-V.week=()=>[`<h1>متى تتمرّن، وكم من الوقت؟</h1><p class="qz-why">اختر أيامك في الأسبوع، ومدّة كل تمرين.</p>
- <div class="qz-wk">${DN.map((d,i)=>`<button aria-pressed="${A.days.includes(i)}" onclick="with(QZ){tgDay(${i})}"><i>${A.days.includes(i)?tick:''}</i>${d.replace('ال','')}</button>`).join('')}</div>
- <div class="qz-clk">${clock()}<div class="qz-mm">${[20,30,45,60,75].map(v=>`<button aria-pressed="${A.min===v}" onclick="with(QZ){A.min=${v};render()}">${v} دقيقة</button>`).join('')}</div></div>
- <div class="qz-sum">${A.days.length?`${A.days.length} ${A.days.length===1?'يوم':A.days.length===2?'يومان':'أيام'} × ${A.min} دقيقة = ${Math.round(A.days.length*A.min/60*10)/10} ساعة في الأسبوع`:'اختر يومًا واحدًا على الأقل'}</div>
+function clock(){const m=A.min,f=m/90,R=56,C=2*Math.PI*R;return`<svg viewBox="0 0 150 150" id="clk"><circle cx="75" cy="75" r="${R}" fill="none" stroke="#F3ECDD" stroke-width="16"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#7FA544" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 75 75)"/>${[0,15,30,45,60,75].map(v=>{const a=v/90*2*Math.PI-Math.PI/2;return`<circle cx="${75+R*Math.cos(a)}" cy="${75+R*Math.sin(a)}" r="2" fill="#fff"/>`}).join('')}<text x="75" y="80" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="30" fill="#3B2E22">${m}</text><text x="75" y="100" text-anchor="middle" font-family="Alexandria" font-weight="600" font-size="12" fill="#7A6B58">${L('دقيقة','min')}</text></svg>`}
+V.week=()=>[`<h1>${L(`متى تتمرّن، وكم من الوقت؟`,`When do you train, and for how long?`)}</h1><p class="qz-why">${L(`اختر أيامك في الأسبوع، ومدّة كل تمرين.`,`Choose your days in the week, and the length of each session.`)}</p>
+ <div class="qz-wk">${DN_.map((d,i)=>`<button aria-pressed="${A.days.includes(i)}" onclick="with(QZ){tgDay(${i})}"><i>${A.days.includes(i)?tick:''}</i>${L(d.replace('ال',''),DNE[i])}</button>`).join('')}</div>
+ <div class="qz-clk">${clock()}<div class="qz-mm">${[20,30,45,60,75].map(v=>`<button aria-pressed="${A.min===v}" onclick="with(QZ){A.min=${v};render()}">${v} ${L('دقيقة','min')}</button>`).join('')}</div></div>
+ <div class="qz-sum">${A.days.length?L(`${A.days.length} ${A.days.length===1?'يوم':A.days.length===2?'يومان':'أيام'} × ${A.min} دقيقة = ${Math.round(A.days.length*A.min/60*10)/10} ساعة في الأسبوع`,`${A.days.length} day${A.days.length===1?'':'s'} × ${A.min} min = ${Math.round(A.days.length*A.min/60*10)/10} hours a week`):L('اختر يومًا واحدًا على الأقل','Choose at least one day')}</div>
  ${A.days.length>=2&&A.days.some((d,i)=>i&&d-A.days[i-1]===1)?'':''}`,nx(A.days.length)];
 AF.week=()=>{const c=$('#clk');let dn=false;const set=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;let a=Math.atan2(x,-y);if(a<0)a+=2*Math.PI;let v=Math.round(a/(2*Math.PI)*90/5)*5;v=Math.max(10,Math.min(90,v||90));if(v!==A.min){A.min=v;render()}};c.onpointerdown=e=>{dn=true;c.setPointerCapture(e.pointerId);set(e)};c.onpointermove=e=>{if(dn)set(e)};c.onpointerup=()=>dn=false};
 /* 10 · food: allergies, so the app can warn about them */
-const ALG=[['gluten',0,'القمح والغلوتين'],['milk',0,'الحليب واللاكتوز'],['egg',0,'البيض'],['nuts',0,'المكسرات'],['peanut',0,'الفول السوداني'],['fish',0,'السمك'],['shell',0,'القشريات'],['sesame',0,'السمسم والطحينة'],['soy',0,'الصويا']];
-V.allergy=()=>[`<h1>هل عندك حساسية من أي طعام؟</h1><p class="qz-why">ننبّهك حين تحتوي وجبة على شيء منها، ولا نقترحها عليك.</p>
- <div class="qz-grid qz-g3 qz-ic3">${ALG.map(([k,e,n])=>`<button class="qz-cp" aria-pressed="${A.alg.includes(k)}" onclick="with(QZ){tg('alg','${k}')}">${QI[k]}<span>${n}</span></button>`).join('')}</div>
- <button class="qz-op" aria-pressed="${A.alg.includes('none')}" onclick="with(QZ){tg('alg','none')}"><span class="qz-ic">${QI.ok}</span><span class="qz-t"><b>لا، ليس عندي حساسية</b></span><span class="qz-tk">${A.alg.includes('none')?tick:''}</span></button>`,nx(A.alg.length,'انتهيت')];
+const ALG=[['gluten','Wheat and gluten','القمح والغلوتين'],['milk','Milk and lactose','الحليب واللاكتوز'],['egg','Eggs','البيض'],['nuts','Tree nuts','المكسرات'],['peanut','Peanuts','الفول السوداني'],['fish','Fish','السمك'],['shell','Shellfish','القشريات'],['sesame','Sesame and tahini','السمسم والطحينة'],['soy','Soy','الصويا']];
+V.allergy=()=>[`<h1>${L(`هل عندك حساسية من أي طعام؟`,`Are you allergic to any food?`)}</h1><p class="qz-why">${L(`ننبّهك حين تحتوي وجبة على شيء منها، ولا نقترحها عليك.`,`We warn you when a meal contains one, and never suggest it.`)}</p>
+ <div class="qz-grid qz-g3 qz-ic3">${ALG.map(([k,e,n])=>`<button class="qz-cp" aria-pressed="${A.alg.includes(k)}" onclick="with(QZ){tg('alg','${k}')}">${QI[k]}<span>${L(n,e)}</span></button>`).join('')}</div>
+ <button class="qz-op" aria-pressed="${A.alg.includes('none')}" onclick="with(QZ){tg('alg','none')}"><span class="qz-ic">${QI.ok}</span><span class="qz-t"><b>${L('لا، ليس عندي حساسية','No, I have no allergies')}</b></span><span class="qz-tk">${A.alg.includes('none')?tick:''}</span></button>`,nx(A.alg.length,L('انتهيت','Done'))];
 
 /* ---------- in the app ---------- */
 window.QZ={get A(){return A},render:()=>render(),tgGoal,tgMus,tgPain,tg,tgDay,pick,calMv,setW};
@@ -3354,10 +3363,10 @@ function sync(){const a=A,fe=a.sex==='f';
  if(fit()){S.wdays=a.days.slice();S.days=a.days.length||3;S.mins=a.min}else S.days=0;
  S.alg=a.alg.filter(x=>x!=='none')}
 /* the top: back, the little chef, the section and where you are */
-const QSEC={...SEC,go:'خطتك'};
-function qHead(cur){const st=QST(),qs=st.filter(s=>s!=='intro'),qi=qs.indexOf(cur),bk=`<button class="qz-bk" data-${cur==='intro'?'x="qzout"':'a="back"'}>${ICO.back}رجوع</button>`;
+const QSEC={...SEC,go:['خطتك','Your plan']};
+function qHead(cur){const st=QST(),qs=st.filter(s=>s!=='intro'),qi=qs.indexOf(cur),bk=`<button class="qz-bk" data-${cur==='intro'?'x="qzout"':'a="back"'}>${ICO.back}${L('رجوع','Back')}</button>`;
  if(cur==='intro')return`<div class="qz-hd qz-in">${bk}</div>`;
- return`<div class="qz-hd">${bk}<div class="qz-pc"><div class="qz-cf"><video src="${CV.base}idle${CV.ext}" poster="${CV.base}poster.webp" autoplay loop muted playsinline aria-hidden="true"></video></div><div class="qz-tx"><span class="qz-ch">${QSEC[cur]} · ${qi+1} من ${qs.length}</span><div class="qz-br">${qs.map((s,i)=>`<i class="${i<qi?'qz-on':i===qi?'qz-now':''}"></i>`).join('')}</div></div></div></div>`}
+ return`<div class="qz-hd">${bk}<div class="qz-pc"><div class="qz-cf"><video src="${CV.base}idle${CV.ext}" poster="${CV.base}poster.webp" autoplay loop muted playsinline aria-hidden="true"></video></div><div class="qz-tx"><span class="qz-ch">${L(...QSEC[cur])} · ${L(`${qi+1} من ${qs.length}`,`${qi+1} of ${qs.length}`)}</span><div class="qz-br">${qs.map((s,i)=>`<i class="${i<qi?'qz-on':i===qi?'qz-now':''}"></i>`).join('')}</div></div></div></div>`}
 let QL='';
 for(const k of Object.keys(V))OB[k]=()=>{QA();const[body,btn]=V[k]();sync();const fd=QL!==k?' qz-fade':'';QL=k;S.qcur=k;return`<div class="qz">${qHead(k)}<div class="qz-bd${fd}">${body}</div><div class="qz-ft">${btn}</div></div>`};
 /* the plan screen of start.js stays for now, under the new top */
