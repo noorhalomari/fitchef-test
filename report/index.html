@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>فِت شِف · تقرير المشروع والقرارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7EFE4;--card:#FFFAF3;--ink:#3B2E22;--mute:#7A6B58;--line:#EADBC8;--or:#D9651F;--or2:#B4531B;--tint:#FBE6D6;--pis:#A9C67A;--ol:#4F6E26;--pt:#E8F0D6;--amb:#B7791F;--at:#FBF0D4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3,h4{font-family:Alexandria,Tahoma,sans-serif;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:clamp(25px,3.4vw,34px);font-weight:800;margin-bottom:6px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 10px}ul{margin:0;padding-inline-start:1.2em}li{margin-block:5px}
+a{color:var(--or2);text-underline-offset:3px;overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ol);outline-offset:2px}
+.w{max-width:1120px;margin-inline:auto;padding-inline:max(4vw,16px)}
+section{padding-block:clamp(34px,5vw,64px)}
+section.alt{background:#FFF6EC;border-block:1px solid var(--line)}
+.lead{color:var(--mute);font-size:18px;max-width:70ch}
+.eyebrow{font:700 13px Alexandria,sans-serif;color:var(--or2);letter-spacing:.02em;margin-bottom:6px;display:block}
+/* header */
+header{background:linear-gradient(160deg,#FFF6EC 0%,#FBE6D6 100%);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:clamp(30px,5vw,60px)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.brand img{width:56px;height:56px;border-radius:16px;box-shadow:0 4px 14px -6px rgba(59,46,34,.4)}
+.brand b{font:800 22px Alexandria,sans-serif;display:block}.brand small{color:var(--mute);font-size:14px}
+.hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p.lead{margin-top:14px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:#fff;text-decoration:none;font:800 17px Alexandria,sans-serif;padding:14px 22px;border-radius:18px;box-shadow:0 5px 0 var(--or2);margin-top:18px}
+.cta2{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:700 15px Alexandria,sans-serif;padding:12px 18px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);margin-top:18px;margin-inline-start:8px}
+.chef{display:flex;justify-content:center;align-items:flex-end}
+.chef video,.chef img{width:min(100%,340px);height:auto;display:block}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(247,239,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav .w::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:12px 12px;text-decoration:none;font:700 14px Alexandria,sans-serif;color:var(--ink);border-radius:10px}
+nav a:hover{background:var(--tint)}
+/* blocks */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.card h3{margin-bottom:6px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--pt);color:var(--ol);display:grid;place-items:center;font:800 20px Alexandria,sans-serif;margin-bottom:10px}
+.ico.o{background:var(--tint);color:var(--or2)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.stats div{background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.stats b{font:800 26px/1.1 Alexandria,sans-serif;color:var(--or);display:block}.stats span{font-size:13.5px;color:var(--mute)}
+.pic{border-radius:16px;overflow:hidden;background:#EFE4D4;display:block;width:100%}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.flow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;counter-reset:s}
+.flow .card{flex:1 0 190px;counter-increment:s;position:relative;padding-top:42px}
+.flow .card::before{content:counter(s);position:absolute;top:14px;inset-inline-start:18px;width:24px;height:24px;border-radius:50%;background:var(--or);color:#fff;font:800 13px/24px Alexandria,sans-serif;text-align:center}
+.tag{display:inline-block;font:700 12px Alexandria,sans-serif;padding:3px 10px;border-radius:99px;background:var(--pt);color:var(--ol);white-space:nowrap}
+.tag.o{background:var(--tint);color:var(--or2)}.tag.a{background:var(--at);color:var(--amb)}.tag.r{background:#F8E1DE;color:#B23A3A}
+.note{background:var(--at);border-radius:16px;padding:12px 16px;font-size:15.5px;margin-top:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+/* decisions */
+.dgroup{margin-top:26px}
+.dgroup>h3{font-size:21px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.dec{background:var(--card);border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--line);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin-bottom:10px}
+.dec.has{grid-template-columns:96px minmax(0,1fr) auto}
+.dec .th{grid-row:span 3;width:96px;height:96px;border-radius:16px;overflow:hidden;background:#EFE4D4;display:grid;place-items:center}
+.dec .th img,.dec .th video{width:100%;height:100%;object-fit:cover;display:block}
+.dec .th.c img{object-fit:contain}
+.dec h4{font-size:16.5px}
+.dec .meta{color:var(--mute);font-size:13.5px;white-space:nowrap;text-align:end}
+.dec .ch{font-size:15.5px}
+.dec .ch b{color:var(--ol)}
+.dec .alt{font-size:14.5px;color:var(--mute);grid-column:1/-1}
+.dec.has .alt{grid-column:2/-1}
+.dec .alt s{text-decoration-color:rgba(122,107,88,.5)}
+.vote{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.vote span{font:700 13px Alexandria,sans-serif;color:var(--mute)}
+.vote button{font:700 13.5px Alexandria,sans-serif;padding:7px 14px;border-radius:99px;border:0;background:#F3EBDF;color:var(--ink);cursor:pointer}
+.vote button[aria-pressed=true].y{background:var(--ol);color:#fff}
+.vote button[aria-pressed=true].n{background:var(--or);color:#fff}
+.vote input{flex:1 1 200px;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);padding:8px 12px;font:inherit;font-size:14.5px;color:var(--ink)}
+.open{background:var(--card);border-radius:22px;box-shadow:inset 0 0 0 2px var(--or);padding:18px 20px;margin-bottom:12px}
+.open h4{font-size:17px;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.opts label{display:flex;align-items:center;gap:8px;background:#F3EBDF;border-radius:14px;padding:8px 12px;font-size:14.5px;cursor:pointer}
+.opts input{accent-color:var(--or)}
+.opts label.rec::after{content:"مقترح";font:700 11px Alexandria,sans-serif;background:var(--pt);color:var(--ol);border-radius:99px;padding:1px 8px}
+.why{font-size:14.5px;color:var(--mute);margin:4px 0 0}
+.send{position:sticky;bottom:12px;z-index:4;display:flex;justify-content:center;margin-top:24px}
+.send button{font:800 16px Alexandria,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:18px;padding:14px 22px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(59,46,34,.6)}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ol);color:#fff;padding:10px 18px;border-radius:14px;font:700 14px Alexandria,sans-serif;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 14px Alexandria,sans-serif;color:var(--mute)}
+footer{padding-block:30px;color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero,.split{grid-template-columns:1fr}.chef{order:-1}.chef video,.chef img{width:220px}.dec.has{grid-template-columns:72px minmax(0,1fr)}.dec .th{width:72px;height:72px}.dec.has .meta{grid-column:2;text-align:start}.dec.has .alt,.dec.has .vote{grid-column:1/-1}.dec{grid-template-columns:1fr}.dec:not(.has) .meta{text-align:start}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}}
+@media print{nav,.send,.vote{display:none}section.alt{background:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w hero">
+  <div>
+   <div class="brand"><img src="../art/icon-512.png" alt=""><span><b>فِت شِف</b><small>The FitChef · نور وأمين</small></span></div>
+   <span class="eyebrow">تقرير المشروع · 26 ديسمبر 2026</span>
+   <h1>شيف يبدأ ممتلئًا، <em>ويرشق معك</em> كلما التزمت.</h1>
+   <p class="lead">هذا التقرير يجمع فكرة التطبيق كاملة، وكل ميزاته، وفكرة ربط النوادي والمدرّبين بالمشتركين، وكل قرار اتخذته نور خلال الأيام الماضية مع البدائل التي كانت أمامها. في كل قرار مكان لرأي أمين، وفي آخر الصفحة القرارات التي نأخذها معًا كفريق.</p>
+   <a class="cta" href="https://noorhalomari.github.io/fitchef-test/" target="_blank" rel="noopener">افتح التطبيق ←</a><a class="cta2" href="#decide">القرارات المفتوحة</a>
+   <div class="stats">
+    <div><b>144</b><span>صنفًا من أكل عمّان</span></div>
+    <div><b>45</b><span>تمرينًا بفيديو</span></div>
+    <div><b>10</b><span>شاشات أسئلة كحدّ أقصى</span></div>
+    <div><b>2</b><span>لغتان: العربية والإنجليزية</span></div>
+   </div>
+  </div>
+  <div class="chef"><video src="../videos/chef/greet.webm" poster="../videos/chef/poster.webp" autoplay muted loop playsinline aria-label="الشيف يسلّم"></video></div>
+ </div>
+</header>
+<nav aria-label="أقسام التقرير"><div class="w">
+ <a href="#idea">الفكرة</a><a href="#why">ما يميّزنا</a><a href="#journey">رحلة المستخدم</a><a href="#features">الميزات</a><a href="#gyms">النوادي والمدرّبون</a><a href="#made">قرارات نور</a><a href="#decide">نقرّر معًا</a><a href="#launch">قبل الإطلاق</a><a href="#links">الروابط</a>
+</div></nav>
+
+<section id="idea"><div class="w split">
+ <div>
+  <span class="eyebrow">الفكرة</span>
+  <h2>تطبيق أكل وتمرين يفهم أين تعيش</h2>
+  <p class="lead">فِت شِف تطبيق عربي وإنجليزي للأكل الصحي والتمرين، يبدأ من عمّان. في قلبه شخصية: شيف قصير ممتلئ بملابس محاكة. حين يلتزم المستخدم بأكله وتمرينه يرشق الشيف معه يومًا بعد يوم، ويكسب مرايل وأدوات. ولا يعاقب من يغيب.</p>
+  <p>الهدف الأكبر أن تعتمده النوادي في الأردن وخارجه: يتابع المدرّب مشتركيه من داخل التطبيق، ويعدّل خططهم حسب تقدّمهم وأشهر اشتراكهم، ويصل التعديل إلى جوال المشترك فورًا.</p>
+  <div class="note"><b>أين يختلف عن غيره:</b> الأكل أكلنا بحصصنا (الرغيف، نصف الدجاجة، الملعقة)، والشخصية سبب للعودة كل يوم، والمدرّب الحقيقي في النادي جزء من التطبيق نفسه.</div>
+ </div>
+ <div class="grid g2" style="grid-template-columns:1fr 1fr">
+  <span class="pic" style="aspect-ratio:1"><img src="../art/face/happy-0.webp" alt="الشيف سعيد"></span>
+  <span class="pic" style="aspect-ratio:1"><img src="../art/face/wow-0.webp" alt="الشيف متفاجئ"></span>
+  <span class="pic" style="aspect-ratio:1"><img src="../art/face/think-0.webp" alt="الشيف يفكّر"></span>
+  <span class="pic" style="aspect-ratio:1"><img src="../art/face/push-0.webp" alt="الشيف يشجّع"></span>
+ </div>
+</div></section>
+
+<section id="why" class="alt"><div class="w">
+ <span class="eyebrow">ما يميّزنا</span>
+ <h2>ستة أسباب ليختارنا الناس والنوادي</h2>
+ <p class="lead">أخذنا الأقوى من كل تطبيق درسناه (Finch وKam وFitbod وBitePal وCal AI وHealthifyMe وMyFitnessPal وKilow وFoleil)، وحافظنا على هويتنا.</p>
+ <div class="grid g3">
+  <div class="card"><div class="ico o">١</div><h3>شيف حيّ يرشق معك</h3><p>شخصية متحرّكة تسلّم وتتذوّق وتحتفل وتشجّع، وتتغيّر مع التزامك. هذا سبب العودة اليومية، مثل Finch.</p></div>
+  <div class="card"><div class="ico">٢</div><h3>أكل عمّان بحصصنا</h3><p>144 صنفًا من أكلنا، بحصص يفهمها الناس: رغيف، نصف دجاجة، ملعقة، كوب. وتسجيل سريع بالكتابة أو الصوت أو بتكرار وجبة سابقة.</p></div>
+  <div class="card"><div class="ico o">٣</div><h3>تمرين على مقاس كل شخص</h3><p>45 تمرينًا بفيديو، وخطة حسب المكان والمستوى والأيام والدقائق، مع مراعاة العمر والألم والحمل. وخريطة عضلات تبيّن أيها ارتاح.</p></div>
+  <div class="card"><div class="ico">٤</div><h3>جسمك كما هو</h3><p>جسم واقعي يتغيّر مع الطول والوزن والعمر، والدهون وحدها والعضلات وحدها، من فحص InBody أو من معادلة.</p></div>
+  <div class="card"><div class="ico o">٥</div><h3>مدرّب النادي داخل التطبيق</h3><p>المدرّب يتابع تمارين مشتركيه وأكلهم، ويعدّل الخطة شهرًا بشهر. والمشترك يملك بياناته ويختار ما يشاركه.</p></div>
+  <div class="card"><div class="ico">٦</div><h3>عربي أولًا، وإنجليزي كامل</h3><p>عربية واضحة وفصيحة بلا لهجة ثقيلة، ونسخة إنجليزية كاملة بالخطوط نفسها. والأسبوع يبدأ يوم الأحد.</p></div>
+ </div>
+</div></section>
+
+<section id="journey"><div class="w">
+ <span class="eyebrow">رحلة المستخدم</span>
+ <h2>من أول شاشة حتى الخطة</h2>
+ <p class="lead">المقدّمة قصيرة: ليست تحقيقًا ولا مليون سؤال. عشر شاشات أسئلة كحدّ أقصى، وتتغيّر حسب الجنس ونوع البرنامج.</p>
+ <div class="flow">
+  <div class="card"><h3>الدخول</h3><p>الشيف الممتلئ يسلّم. Apple وGoogle والبريد والهاتف، ثم الموافقات بزر «أوافق على الكل».</p></div>
+  <div class="card"><h3>الأسئلة</h3><p>الجنس، والميلاد، والطول والوزن، والبرنامج، والهدف (حتى 3 من 6)، والنشاط، وصحة المرأة، والصحة، والأسبوع، والحساسية.</p></div>
+  <div class="card"><h3>دراسة البيانات</h3><p>شاشة تحليل قصيرة قبل الخطة.</p></div>
+  <div class="card"><h3>خطتك جاهزة</h3><p>السعرات، والبروتين والكربوهيدرات والدهون، والماء، والوزن الهدف مع الوزن المثالي، ومسار الوصول بمحطات.</p></div>
+  <div class="card"><h3>التطبيق</h3><p>اليوم، وجسمي، وتمريني، والمدرّب، وحسابي.</p></div>
+ </div>
+</div></section>
+
+<section id="features" class="alt"><div class="w">
+ <span class="eyebrow">الميزات</span>
+ <h2>ما في التطبيق اليوم</h2>
+ <p class="lead">كل ما يلي موجود في رابط التجربة. ما يحتاج خادمًا أو نسخة المتجر مكتوب بوضوح.</p>
+ <div class="grid g2">
+  <div class="card"><h3>اليوم والأكل</h3><ul><li>السعرات والبروتين والماء لليوم، مع جملة تشرح المعنى.</li><li>إضافة وجبة بالكتابة أو الصوت أو التكرار. والصورة مع تأكيد <span class="tag a">تحتاج خادمًا</span></li><li>حصص محلية، ونسبة دقّة مشروحة، وأُلغي تحديد كمية الزيت.</li><li>المشي، والصيام، والتذكيرات من تقويم الهاتف.</li></ul></div>
+  <div class="card"><h3>جسمي</h3><ul><li>جسم واقعي ثلاثي الأبعاد للمرأة والرجل، بأربع مراحل عمرية ومستويات وزن.</li><li>الدهون وحدها، والعضلات وحدها، والاثنان معًا.</li><li>منحنى الوزن، وقياسات InBody.</li></ul></div>
+  <div class="card"><h3>تمريني (الجيم)</h3><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px"><span class="pic" style="aspect-ratio:1"><img src="../videos/gym/legpress.jpg" alt=""></span><span class="pic" style="aspect-ratio:1"><img src="../videos/gym/chestpress.jpg" alt=""></span><span class="pic" style="aspect-ratio:1"><img src="../videos/gym/hipthrust.jpg" alt=""></span><span class="pic" style="aspect-ratio:1"><img src="../videos/gym/latpulldown.jpg" alt=""></span></div><ul><li>سؤالان في أول دخول: مكان التمرين والمستوى.</li><li>خطة حسب الأيام والدقائق، و45 تمرينًا بفيديو.</li><li>خريطة العضلات المرتاحة بألوان العضل الحقيقي.</li><li>مراجعة سلامة التمارين حسب العمر.</li></ul></div>
+  <div class="card"><h3>المدرّب الذكي</h3><ul><li>يجيب من أرقام المستخدم ومن قواعد مكتوبة، والسلامة أولًا، ويحيل إلى الطبيب عند الحاجة.</li><li>الأسئلة المفتوحة بذكاء اصطناعي حقيقي <span class="tag a">تحتاج خادمًا</span></li><li>«جدول مدرّبي»: يكتب المشترك خطة مدرّبه بنفسه، إلى أن يرتبط بمدرّبه فعلًا.</li></ul></div>
+  <div class="card"><h3>حسابي</h3><ul><li>خزانة الشيف: مرايل وأدوات تُكسب بالالتزام.</li><li>الشريك: التزما معًا برابط واحد.</li><li>بطاقة الشاشة الرئيسية <span class="tag a">نسخة المتجر</span></li><li>فِت شِف المميّز (Premium) <span class="tag r">السعر غير مقرّر</span></li><li>واجهة المدرّب.</li></ul></div>
+  <div class="card"><h3>واجهة المدرّب <span class="tag o">جديد</span></h3><ul><li>قائمة المشتركين، وتنبيه لمن غاب، وفلاتر.</li><li>ملف كل مشترك: التمارين، والأكل، والتقدّم.</li><li>محرّر الخطة حسب شهر الاشتراك واليوم.</li><li>ما يراه المشترك بعد التعديل.</li><li>المشتركون الآن تجريبيون <span class="tag a">تحتاج خادمًا</span></li></ul></div>
+ </div>
+</div></section>
+
+<section id="gyms"><div class="w">
+ <span class="eyebrow">النوادي والمدرّبون</span>
+ <h2>كيف يربط التطبيق المدرّب بالمشترك</h2>
+ <p class="lead">النادي هو الطريق إلى مستخدمين كثيرين، والمدرّب هو من يجلب المشتركين ويبقيهم. لذلك صفحة المدرّب جزء أساسي من المنتج، لا إضافة.</p>
+ <div class="split">
+  <div class="flow" style="flex-direction:column">
+   <div class="card"><h3>النادي يسجّل</h3><p>فيحصل على رمز QR ورابط، ويدعو مدرّبيه.</p></div>
+   <div class="card"><h3>المشترك يمسح الرمز</h3><p>في الاستقبال، أو يفتح رابطًا من مدرّبه.</p></div>
+   <div class="card"><h3>المشترك يوافق</h3><p>يختار ما يشاركه: التمارين، والأكل، والوزن، وInBody. ويوقف ذلك متى شاء.</p></div>
+   <div class="card"><h3>المدرّب يتابع ويعدّل</h3><p>يرى التزامه وأوزانه، ويعدّل الخطة لكل شهر، فتصل إلى جوال المشترك فورًا مع ملاحظته.</p></div>
+  </div>
+  <div>
+   <table>
+    <tr><th>الدور</th><th>ماذا يرى</th></tr>
+    <tr><td><b>صاحب النادي</b></td><td>الأعداد فقط: المشتركون، ونسبة الالتزام، والاشتراكات القريبة من النهاية، وأداء كل مدرّب. لا يرى أكل أحد أو صحته.</td></tr>
+    <tr><td><b>المدرّب</b></td><td>مشتركيه فقط، وما وافقوا على مشاركته فقط. يعدّل التمارين، وأهداف السعرات والبروتين، ويكتب ملاحظات.</td></tr>
+    <tr><td><b>المشترك</b></td><td>يملك بياناته، ويختار ما يشاركه، ويحذف حسابه متى شاء.</td></tr>
+    <tr><td><b>فريق فِت شِف</b></td><td>لا يرى بيانات المستخدمين، وأي دخول للدعم يُسجَّل.</td></tr>
+   </table>
+   <div class="note">الأساس التقني المقترح Supabase: قاعدة بيانات وحسابات وتحديث فوري، وقاعدة الخصوصية تُكتب داخل قاعدة البيانات نفسها. التفاصيل في <a href="https://github.com/noorhalomari/The-FitChef/blob/main/docs/server-plan.md" target="_blank" rel="noopener">خطة الخادم على GitHub</a>.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="made" class="alt"><div class="w">
+ <span class="eyebrow">قرارات نور</span>
+ <h2>كل ما اختارته نور، والبدائل التي كانت أمامها</h2>
+ <p class="lead">أمين: لكل قرار زرّان. «موافق» إذا كنت معه، و«نناقشه» إذا أردت أن نعيد التفكير فيه، مع خانة لملاحظتك. يُحفظ اختيارك في متصفحك، وفي آخر الصفحة زر ينسخ كل آرائك لترسلها إلى نور.</p>
+ <div id="decs"></div>
+</div></section>
+
+<section id="decide"><div class="w">
+ <span class="eyebrow">نقرّر معًا</span>
+ <h2>قرارات مفتوحة نأخذها كفريق</h2>
+ <p class="lead">هذه لم تُحسم بعد. اختر ما تراه، واكتب سببك إن أردت. الخيار المقترح عليه علامة، وليس ملزمًا.</p>
+ <div id="opens"></div>
+ <div class="send"><button id="copy">انسخ آرائي لأرسلها إلى نور</button></div>
+</div></section>
+
+<section id="launch" class="alt"><div class="w">
+ <span class="eyebrow">قبل الإطلاق</span>
+ <h2>ما بقي، بصراحة</h2>
+ <div class="grid g2">
+  <div class="card"><h3>يحتاج خادمًا</h3><ul><li>الحسابات وحفظ البيانات، وربط المدرّب بالمشترك.</li><li>التعرّف على الطبق من صورته.</li><li>المدرّب الذكي بأسئلة مفتوحة.</li><li>التحديث التلقائي مع الشريك.</li></ul></div>
+  <div class="card"><h3>يحتاج نسخة المتجر</h3><ul><li>تطبيق iOS وAndroid. زر Apple يظهر على iOS فقط.</li><li>الإشعارات، والبطاقة الحيّة على الشاشة الرئيسية.</li><li>الدفع الحقيقي في Premium.</li></ul></div>
+  <div class="card"><h3>يحتاج مختصّين</h3><ul><li>أخصائي تغذية: الأصناف والسعرات.</li><li>مدرّب معتمد: التمارين وسلامتها.</li><li>طبيب: قواعد الحالات الصحية والحمل.</li><li>محامٍ: الشروط والخصوصية والبيانات الصحية (قانون حماية البيانات الشخصية رقم 24 لسنة 2023).</li></ul></div>
+  <div class="card"><h3>يحتاج تجربة حقيقية</h3><ul><li>تجربة على هاتف حقيقي بالميكروفون والكاميرا.</li><li>عشرون شخصًا من عمّان لمدة أسبوعين، ونقيس من يعود في اليوم السابع. الحدّ المقترح: 7 من 20.</li><li>نادٍ أو ناديان في عمّان لتجربة واجهة المدرّب.</li></ul></div>
+ </div>
+</div></section>
+
+<section id="links"><div class="w">
+ <span class="eyebrow">الروابط</span>
+ <h2>كل ما تحتاجه لتفتح وتجرّب</h2>
+ <div class="grid g2">
+  <div class="card"><h3>التطبيق نفسه</h3><p><a href="https://noorhalomari.github.io/fitchef-test/" target="_blank" rel="noopener">noorhalomari.github.io/fitchef-test</a></p><p class="why">يُفتح من متصفح الجوال، ويمكن إضافته إلى الشاشة الرئيسية. لتجربة واجهة المدرّب: «حسابي» ثم «واجهة المدرّب».</p></div>
+  <div class="card"><h3>المستودع على GitHub</h3><p><a href="https://github.com/noorhalomari/The-FitChef" target="_blank" rel="noopener">github.com/noorhalomari/The-FitChef</a></p><p class="why">خاص، ويُفتح لنور وأمين. فيه الكود وملفات Blender و<a href="https://github.com/noorhalomari/The-FitChef/blob/main/docs/server-plan.md" target="_blank" rel="noopener">خطة الخادم</a>.</p></div>
+ </div>
+</div></section>
+<footer>فِت شِف · نور وأمين · ديسمبر 2026. الأرقام في التطبيق تقديرات من معادلات منشورة، وليست استشارة طبية.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* decisions Noor made: [id, title, chosen, alternatives, date, picture?, contain?] */
+const D=[
+ ['الاسم والشعار والشخصية',[
+  ['name','اسم التطبيق','<b>فِت شِف · The FitChef</b>','<s>وزنة</s> · <s>Applift</s> · <s>Liftuce</s>','18 ديسمبر','../art/icon-512.png',1],
+  ['logo','الشعار','<b>الشارب</b>، «حاليًا، وقد نغيّره لاحقًا»','قبعة على حرف i · وعاء يخرج منه بخار كالنبض · شوكة ودمبل على شكل حرف F','26 ديسمبر','../art/icon-192.png',1],
+  ['chef','شكل الشيف','<b>شيف محاك قصير ممتلئ</b>: شعر بنّي مجعّد، شارب كبير، كنزة فستقية، ربطة برتقالية','<s>الشيف الصلصالي بالسكسوكة</s> · <s>شيف الفيلم ثلاثي الأبعاد باللحية</s>','25 ديسمبر','../videos/chef/poster.webp',1],
+  ['chefmove','طريقة تحريك الشيف','<b>مقاطع فيديو مصنوعة بالذكاء الاصطناعي</b> على Colab المجاني: وقفة هادئة مع تسليم وتذوّق واحتفال وتشجيع وتفكير','نموذج ثلاثي الأبعاد حيّ · فيلم دمية مقصوصة يمشي <span class="tag r">مرفوض</span>','24–25 ديسمبر'],
+  ['chin','علامة الذقن','<b>أُزيلت تمامًا</b> من كل المقاطع','خطّ شعر بني بدل العلامة','26 ديسمبر'],
+  ['nochef','الشيف في شاشات الأسئلة','<b>لا شيف</b> في شاشات إدخال البيانات','الشيف في كل صفحة من المقدّمة','22 ديسمبر'],
+  ['chefbg','خلفية الشيف','<b>كريمي بلا مطبخ</b>، والشيف واقف على الصفحة مباشرة','مطبخ جديد · هالة دائرية خلفه','25 ديسمبر'],
+ ]],
+ ['الشكل والألوان والخطوط',[
+  ['introc','ألوان المقدّمة','<b>كريمي وفستقي</b>','أخضر زيتوني غامق','25 ديسمبر'],
+  ['appc','ألوان التطبيق بعد الأسئلة','<b>البرتقالي أولًا</b>، والأخضر يبقى في الأيقونات','الفستقي · الزيتوني مع البرتقالي','26 ديسمبر'],
+  ['font','الخط العربي','<b>Alexandria</b> للعناوين و<b>IBM Plex Sans Arabic</b> للنص','Readex Pro','25 ديسمبر'],
+  ['fonten','الخط الإنجليزي','<b>الخطوط نفسها التي للعربية</b>','Fraunces للعناوين · Plus Jakarta Sans','26 ديسمبر'],
+  ['icons','الأيقونات','<b>مسطّحة بلونين</b>: فستقي وزيتوني مع لمسة برتقالي، بدل إيموجي الجوال','خطّية · رسوم محاكة <span class="tag r">مرفوضة</span>','26 ديسمبر'],
+  ['tone','أسلوب الكتابة','<b>عربية واضحة وفصيحة نوعًا ما</b>، جمل قصيرة، بلا مزاح','لهجة عمّانية','19 ديسمبر'],
+ ]],
+ ['المقدّمة والأسئلة',[
+  ['signin','الشاشة الأولى','<b>صفحة دخول</b>: الشيف الممتلئ يسلّم حين يقترب منه المستخدم أو يلمسه','قبل وبعد · شيف يتحوّل · بذرة وشريط تقدّم','25 ديسمبر','../art/face/happy-1.webp'],
+  ['ways','طرق الدخول','<b>Apple وGoogle والبريد والهاتف</b>، وApple على iOS فقط','Apple وحده','25–26 ديسمبر'],
+  ['short','طول الأسئلة','<b>10 شاشات كحدّ أقصى</b>، بلا سؤال عن الاسم ولا عن هدف السعرات','حوالي 20 سؤالًا كما في Foleil','25 ديسمبر'],
+  ['goal','الأهداف','<b>6 خيارات، يختار حتى 3</b>، منها «صحة فقط» و«شكل الجسم» و«القليل من كل شيء»','هدف واحد فقط','25 ديسمبر'],
+  ['women','صحة المرأة','<b>الحمل بالشهر، والرضاعة، والدورة</b> مع توقّع الموعد القادم','—','25 ديسمبر'],
+  ['health','الصحة','<b>صفحة واحدة</b> للألم والأمراض والأدوية، برسم عضلات من Blender','صفحات منفصلة','25–26 ديسمبر','../body/line_f.png',1],
+  ['week','الأسبوع','<b>يبدأ يوم الأحد</b>، بلا خيار لتغييره','الاثنين أو حسب البلد','25 ديسمبر'],
+  ['planscr','شاشة «لنبنِ خطتك»','<b>«ما ستحصل عليه»</b>','خطوات الأسئلة · بسيطة · خطة سارة بأرقامها','26 ديسمبر'],
+  ['path','رسم الهدف في الخطة','<b>مسار الوزن بمحطات</b>','أعمدة لكل شهر','26 ديسمبر'],
+  ['gymq','أسئلة الجيم','<b>في أول دخول لخانة التمرين</b>: المكان والمستوى إلزاميان قبل الخطة','في أسئلة المقدّمة','26 ديسمبر'],
+ ]],
+ ['الجسم والتمرين',[
+  ['body','شكل الجسم','<b>واقعي</b> (MPFB)، بأربع مراحل عمرية وشعر يشيب، والذراعان بجانب الفخذين','شخصية ناعمة · زجاجي · ظلّ · تشريحي','22–23 ديسمبر','../body/f_b2.webp'],
+  ['outfit','الملابس','<b>جاكيت رملي وبنطال أبيض وحذاء رياضي أبيض</b> للمرأة والرجل','قميص عنابي مع ليغنز · خطّ أحمر على البنطال','23 ديسمبر'],
+  ['rmap','خريطة العضلات المرتاحة','<b>ألوان العضل الحقيقي</b> مع لون الحالة فوق العضلة','صلصال فاتح · استوديو غامق · إطار ملوّن','24 ديسمبر','../body/rmap_f.webp',1],
+  ['notrans','الانتقال بين المطبخ والتمرين','<b>أُزيل</b>، والتبديل بين الخانات فوري','مشهد انتقال مع الشيف','24 ديسمبر'],
+  ['age','سلامة التمارين حسب العمر','<b>مراجعة</b> حتى لا يأخذ ابن الثمانين تمارين ابن الثلاثين','—','24 ديسمبر','../videos/gym/legpress.jpg'],
+ ]],
+ ['الأكل والسوق',[
+  ['amman','المدينة الأولى','<b>عمّان وحدها</b>، ونعطيها حقها','عدة مدن معًا','19 ديسمبر'],
+  ['oil','كمية الزيت','<b>أُلغيت</b>، لأن المستخدم غالبًا لم يطبخ','سؤال عن الزيت في كل طبق','19 ديسمبر'],
+  ['noshop','قائمة التسوق والأطباق','<b>لا نضيفها</b>','قائمة تسوق','22 ديسمبر'],
+ ]],
+ ['النوادي والمدرّبون',[
+  ['pay','من يدفع','<b>النادي</b>','المشترك · الاثنان','26 ديسمبر'],
+  ['onecoach','عدد المدرّبين للمشترك','<b>مدرّب واحد</b>','مدرّب وأخصائي تغذية معًا','26 ديسمبر'],
+  ['foodedit','الأكل عند المدرّب','<b>الأهداف والملاحظات فقط</b>','يعدّل الوجبات نفسها','26 ديسمبر'],
+  ['owner','صاحب النادي','<b>الأعداد فقط</b>','تفاصيل أكثر بموافقة المشترك','26 ديسمبر'],
+  ['phone','الدخول برقم الهاتف','<b>يتأجّل</b> بسبب تكلفة رسائل SMS','يُضاف من البداية','26 ديسمبر'],
+  ['coachin','مكان واجهة المدرّب','<b>داخل التطبيق نفسه</b>، من «حسابي»','تطبيق منفصل للمدرّبين','26 ديسمبر'],
+ ]],
+ ['طريقة العمل',[
+  ['link','رابط التجربة','<b>GitHub Pages</b>','Netlify · رابط مؤقت من الجهاز','21 ديسمبر'],
+  ['ask','الحفظ والدمج','<b>بعد سؤال نور</b> في كل مرة، وكل عمل في فرع وطلب دمج','حفظ ودمج تلقائي','18 ديسمبر'],
+ ]],
+];
+/* open decisions: [id, title, why, options[], recommended index] */
+const O=[
+ ['data','أين نحفظ البيانات؟','البيانات صحية وحسّاسة، وخوادم Supabase الأقرب في أوروبا.',['ننتظر رأي المحامي قبل أي خادم','نبدأ بأوروبا ببيانات تجريبية فقط حتى يراجع المحامي'],0],
+ ['per','النادي يدفع عن ماذا؟','قرّرنا أن النادي يدفع؛ بقيت طريقة الحساب.',['عن كل مشترك','عن كل مدرّب','مبلغ ثابت للنادي حسب حجمه'],0],
+ ['prem','Premium لمن ليس في نادٍ','السعر الحالي اقتراح مؤقت: 3.99 دولار شهريًا و29.99 سنويًا.',['نبقيه بهذه الأسعار','نغيّر السعر','التطبيق مجاني لمن ليس في نادٍ في البداية'],0],
+ ['tm','فحص الاسم كعلامة تجارية','قبل الإطلاق يجب التأكد أن «FitChef» غير مسجّل لغيرنا.',['نفحصه الآن','نفحصه قبل الإطلاق'],0],
+ ['logo2','الشعار','اختارت نور الشارب «حاليًا».',['نعتمد الشارب','نجرّب اتجاهات أخرى'],0],
+ ['slim','مراحل رشاقة الشيف','الشيف الجديد ممتلئ في كل المقاطع، ولم تُصنع مراحل الرشاقة ووجه النوم بعد.',['نصنعها بالطريقة نفسها (Wan على Colab)','ننتظر ملاحظات نور على الشيف أولًا'],1],
+ ['fill','دقائق تمرين المبتدئ','الخطة تختصر الجلسة أحيانًا عن الدقائق التي اختارها المبتدئ (مثلًا 27 من 45).',['نملأ الوقت بتمارين خفيفة أو إحماء','نتركها أقصر لأن المبتدئ يحتاج ذلك'],0],
+ ['ai','المدرّب الذكي','الذكاء الاصطناعي الحقيقي يحتاج خادمًا وله تكلفة لكل سؤال.',['نضيفه مع المرحلة الأولى للخادم','نؤجّله حتى تنجح تجربة العودة اليومية'],1],
+ ['experts','المختصّون','لا إطلاق قبل مراجعة أخصائي تغذية ومدرّب معتمد وطبيب ومحامٍ.',['نبحث عنهم الآن في عمّان','بعد تجربة العشرين شخصًا'],0],
+ ['pilot','أول تجربة حقيقية','نحتاج أن نعرف هل يعود الناس، وهل يقبل المدرّبون الواجهة.',['عشرون شخصًا أولًا، ثم نادٍ','نادٍ واحد في عمّان مباشرة مع مشتركيه','الاثنان معًا'],2],
+ ['store','نسخة المتجر','الإشعارات والبطاقة الحيّة والدفع تحتاج تطبيق iOS وAndroid.',['نبدأ بها بعد الخادم','نبقى على رابط الويب حتى التجربة'],1],
+];
+const K='fitchef-report-amin',st=JSON.parse(localStorage.getItem(K)||'{}'),sv=()=>localStorage.setItem(K,JSON.stringify(st));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('decs').innerHTML=D.map(([g,list])=>`<div class="dgroup"><h3>${g} <span class="tag">${list.length}</span></h3>${list.map(([id,t,ch,alt,dt,img,ct])=>{const v=st[id]||{};return`<article class="dec${img?' has':''}" data-id="${id}">${img?`<span class="th${ct?' c':''}"${img.includes('/body/f_')?` style="background:url(${img}) 0 0/900% 400% no-repeat #EFE4D4"`:''}>${img.includes('/body/f_')?'':`<img src="${img}" alt="" loading="lazy">`}</span>`:''}<h4>${t}</h4><span class="meta">${dt}</span><div class="ch">اختارت نور: ${ch}</div><div class="alt">البدائل: ${alt}</div><div class="vote"><span>رأي أمين:</span><button class="y" data-v="y" aria-pressed="${v.v==='y'}">موافق</button><button class="n" data-v="n" aria-pressed="${v.v==='n'}">نناقشه</button><input placeholder="ملاحظة (اختيارية)" value="${esc(v.c||'')}" aria-label="ملاحظة أمين على ${esc(t)}"></div></article>`}).join('')}</div>`).join('');
+document.getElementById('opens').innerHTML=O.map(([id,t,why,opts,rec],i)=>{const v=st['o_'+id]||{};return`<article class="open" data-id="o_${id}"><h4>${i+1}. ${t}</h4><p class="why">${why}</p><div class="opts">${opts.map((o,j)=>`<label class="${j===rec?'rec':''}"><input type="radio" name="o_${id}" value="${j}" ${v.v==j?'checked':''}>${o}</label>`).join('')}</div><div class="vote" style="border:0;padding:0"><input placeholder="سبب أو اقتراح آخر (اختياري)" value="${esc(v.c||'')}" aria-label="ملاحظة على ${esc(t)}"></div></article>`}).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.dec .vote button');if(!b)return;const a=b.closest('.dec'),id=a.dataset.id;st[id]=st[id]||{};st[id].v=st[id].v===b.dataset.v?'':b.dataset.v;a.querySelectorAll('.vote button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===st[id].v));sv()});
+document.addEventListener('input',e=>{const a=e.target.closest('[data-id]');if(!a)return;const id=a.dataset.id;st[id]=st[id]||{};if(e.target.type==='radio')st[id].v=+e.target.value;else st[id].c=e.target.value;sv()});
+document.addEventListener('change',e=>{if(e.target.type!=='radio')return;const a=e.target.closest('[data-id]');st[a.dataset.id]=st[a.dataset.id]||{};st[a.dataset.id].v=+e.target.value;sv()});
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
+document.getElementById('copy').onclick=async()=>{const L=['آراء أمين في تقرير فِت شِف',''];
+ L.push('قرارات نور:');D.forEach(([g,list])=>list.forEach(([id,t])=>{const v=st[id];if(v&&(v.v||v.c))L.push(`- ${t}: ${v.v==='y'?'موافق':v.v==='n'?'نناقشه':'—'}${v.c?' · '+v.c:''}`)}));
+ L.push('','القرارات المفتوحة:');O.forEach(([id,t,,opts])=>{const v=st['o_'+id];if(v&&(v.v!=null||v.c))L.push(`- ${t}: ${v.v!=null&&v.v!==''?opts[v.v]:'—'}${v.c?' · '+v.c:''}`)});
+ const txt=L.join('\n');try{await navigator.clipboard.writeText(txt);toast('نُسخت آراؤك. الصقها في رسالة إلى نور.')}catch(e){prompt('انسخ النص:',txt)}};
+</script>
+</body>
+</html>
