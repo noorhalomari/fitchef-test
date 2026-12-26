@@ -3457,6 +3457,192 @@ if(!S.done&&S.intro&&!S.qzv)S.step=0;else if(S.qcur){const i=QST().indexOf(S.qcu
 if(!S.done&&S.intro&&anal<0)render(1);
 
 })();
+</script><script>
+/* The coach's page, inside the app (Noor, 26 Dec 2026). Opened from the account page with «واجهة المدرّب».
+   Until the server exists (docs/server-plan.md) it shows sample members and says so; nothing here leaves the phone.
+   Screens: members list, one member (training, food, progress), the plan editor by subscription month, and a preview of what the member sees. */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.c5{padding:16px 16px 40px;display:block}
+.c5 h1,.c5 h2,.c5 h3{margin:0}
+.c5top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.c5top h1{font-size:22px;line-height:1.2}.c5top small{color:var(--mute);display:block;font-size:12.5px}
+.c5av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 17px Alexandria,sans-serif;color:#fff}
+.c5bk{width:40px;height:40px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;flex:none}.c5bk svg{width:20px;height:20px}
+[dir=ltr] .c5bk svg{transform:scaleX(-1)}
+.c5out{font:700 12.5px Alexandria,sans-serif;padding:8px 12px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--blue2);white-space:nowrap}
+.c5demo{background:var(--card);border-radius:14px;padding:8px 12px;font-size:12.5px;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:12px}
+.c5kp{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.c5kp div{background:var(--card);border-radius:16px;padding:9px 4px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--line)}.c5kp b{display:block;font:800 20px/1.1 Alexandria,sans-serif}.c5kp span{font-size:11.5px;color:var(--mute);font-weight:600;line-height:1.2;display:block}
+.c5kp .a b{color:#B23A3A}.c5kp .e b{color:#B7791F}.c5kp .o b{color:#4F6E26}
+.c5ft{display:flex;gap:6px;overflow:auto;margin:0 -16px 10px;padding:0 16px;scrollbar-width:none}.c5ft::-webkit-scrollbar{display:none}
+.c5ft button{flex:none;padding:7px 13px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font:700 13px Alexandria,sans-serif}.c5ft [aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:none}
+.c5srch{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:0 12px;box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:10px}.c5srch input{flex:1;border:0;background:none;font:inherit;padding:11px 0;outline:none;color:var(--ink);min-width:0}
+.c5mem{display:flex;align-items:center;gap:11px;width:100%;text-align:start;background:var(--card);border-radius:20px;padding:11px 12px;margin-bottom:8px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.c5mem .g{flex:1;min-width:0;display:block}.c5mem b{font-size:15.5px;display:block}.c5mem small{color:var(--mute);font-size:12.5px;display:block;line-height:1.35}
+.c5dots{display:flex;gap:3px;margin-top:4px}.c5dots i{width:16px;height:6px;border-radius:4px;background:var(--line)}.c5dots i.on{background:var(--blue)}
+.c5tag{flex:none;font:700 11.5px Alexandria,sans-serif;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.c5ok{background:#E8F0D6;color:#4F6E26}.c5up{background:var(--tint);color:var(--blue2)}.c5bad{background:#F8E1DE;color:#B23A3A}.c5end{background:#FBF0D4;color:#B7791F}
+.c5card{background:var(--card);border-radius:22px;padding:14px;box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:10px}
+.c5card h3{margin:0 0 6px;font-size:16px}.c5row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c5sub{display:flex;gap:5px;margin:8px 0 4px}.c5sub div{flex:1;text-align:center}.c5sub i{display:block;height:8px;border-radius:6px;background:var(--line);margin-bottom:4px}.c5sub .d i{background:#4F6E26}.c5sub .n i{background:var(--blue)}.c5sub span{font:700 11px Alexandria,sans-serif;color:var(--mute)}.c5sub .n span{color:var(--blue2)}
+.c5share{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.c5share span{font-size:12px;font-weight:600;background:#E8F0D6;color:#4F6E26;border-radius:99px;padding:3px 9px}
+.c5tabs{display:flex;background:var(--card);border-radius:16px;padding:4px;margin-bottom:10px;box-shadow:inset 0 0 0 1.5px var(--line)}.c5tabs button{flex:1;padding:9px 4px;border-radius:12px;font:700 14px Alexandria,sans-serif}.c5tabs [aria-pressed=true]{background:var(--blue);color:#fff}
+.c5sug{display:flex;gap:10px;align-items:center;background:var(--tint);border-radius:18px;padding:11px 12px;margin-bottom:10px;width:100%;text-align:start}.c5sug .g{flex:1;display:block}.c5sug b{font-size:14.5px;display:block}.c5sug small{font-size:12.5px;color:var(--mute);display:block}.c5sug svg.tt,.c5sug>svg{width:38px;height:38px;flex:none}
+.c5btn{display:inline-block;background:var(--blue);color:#fff;border-radius:14px;padding:8px 14px;font:800 13.5px Alexandria,sans-serif;box-shadow:0 3px 0 var(--blue2);white-space:nowrap}
+.c5lg{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.c5lg:first-of-type{border-top:0}
+.c5th{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none;background:#efe6d8}
+.c5lg .g{flex:1;min-width:0}.c5lg b{font-size:14.5px;display:block}.c5lg small{font-size:12.5px;color:var(--mute)}
+.c5ar{font:800 12px Alexandria,sans-serif;padding:2px 7px;border-radius:8px;white-space:nowrap}.c5ar.u{background:#E8F0D6;color:#4F6E26}.c5ar.s{background:#F1EADF;color:var(--mute)}.c5ar.d{background:#F8E1DE;color:#B23A3A}
+.c5bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin:8px 0 4px;position:relative}.c5bars>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}.c5bars i{width:100%;border-radius:7px 7px 3px 3px;background:#A9C67A;display:block}.c5bars i.ov{background:var(--blue)}.c5bars i.no{background:var(--line);height:6px!important}.c5bars span{font-size:11px;color:var(--mute);font-weight:700;white-space:nowrap}
+.c5tl{position:absolute;inset-inline:0;border-top:2px dashed var(--blue2);opacity:.7;height:0}
+.c5ml{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.c5ml:first-of-type{border-top:0}.c5ml small{color:var(--mute)}
+.c5ph{display:flex;gap:6px;overflow:auto;margin:0 -16px 10px;padding:0 16px;scrollbar-width:none}.c5ph::-webkit-scrollbar{display:none}.c5ph button{flex:none;text-align:start;background:var(--card);border-radius:16px;padding:8px 12px;box-shadow:inset 0 0 0 1.5px var(--line);min-width:108px}.c5ph b{display:block;font-size:13.5px}.c5ph small{font-size:11.5px;color:var(--mute)}.c5ph [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--blue);background:var(--tint)}
+.c5ex{background:var(--card);border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:8px;overflow:hidden}
+.c5exh{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:9px 10px}.c5exh .g{flex:1;min-width:0;display:block}.c5exh b{font-size:14.5px;display:block}.c5exh small{font-size:12.5px;color:var(--mute)}.c5exh>svg{width:18px;height:18px;flex:none;color:var(--mute)}
+.c5chg{font:800 10.5px Alexandria,sans-serif;padding:2px 7px;border-radius:7px;background:var(--tint);color:var(--blue2);margin-inline-start:4px;vertical-align:2px}
+.c5exb{padding:2px 12px 12px;display:grid;gap:8px;border-top:1px solid var(--line)}
+.c5st{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}.c5st>span{font:700 13.5px Alexandria,sans-serif}
+.c5stp{display:flex;align-items:center;gap:6px}.c5stp button{width:36px;height:36px;border-radius:11px;background:var(--tint);color:var(--blue2);font:800 18px/1 Alexandria,sans-serif}.c5stp output{min-width:62px;text-align:center;font:800 15px Alexandria,sans-serif}
+.c5exa{display:flex;gap:8px;padding-top:4px}.c5exa button{flex:1;padding:9px 4px;border-radius:12px;font:700 13px Alexandria,sans-serif;background:#F3EBDF}.c5exa .del{color:#B23A3A}
+.c5add{display:flex;align-items:center;justify-content:center;width:100%;padding:12px;border-radius:18px;border:2px dashed var(--line);font:700 14px Alexandria,sans-serif;color:var(--blue2);margin-bottom:10px}
+.c5 textarea,#sheet .c5ta{width:100%;min-height:76px;border-radius:16px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--card);padding:10px 12px;font:inherit;color:var(--ink);resize:vertical;outline:none}
+.c5 textarea:focus,#sheet .c5ta:focus{box-shadow:inset 0 0 0 2px var(--blue)}
+.c5lnk{font:700 13px Alexandria,sans-serif;color:var(--blue2);text-decoration:underline;display:block;margin:0 auto 14px}
+.c5lib{display:grid;grid-template-columns:1fr 1fr;gap:8px}.c5lib button{background:var(--card);border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);padding:8px;text-align:start}.c5lib img{width:100%;height:84px;object-fit:cover;border-radius:10px;display:block;margin-bottom:5px}.c5lib b{font-size:13.5px;display:block}.c5lib small{font-size:11.5px;color:var(--mute)}
+.c5ban{display:flex;gap:10px;background:var(--tint);border-radius:20px;padding:12px;margin-bottom:12px}.c5ban b{display:block;font-size:15px}.c5ban p{margin:3px 0 0;font-size:13.5px}
+.c5 .cta{margin-top:6px}
+</style>`);
+/* sample exercises, with the pictures of the app's gym films */
+const C5X={lp:['دفع الأرجل','Leg press','الفخذ والمؤخرة','Thighs and glutes','legpress'],cp:['دفع الصدر','Chest press','الصدر','Chest','chestpress'],sr:['تجديف جالس','Seated row','الظهر','Back','seatedrow'],ht:['رفع الحوض','Hip thrust','المؤخرة','Glutes','hipthrust'],ld:['سحب أمامي','Lat pulldown','الظهر','Back','latpulldown'],sp:['ضغط الكتف','Shoulder press','الكتف','Shoulders','shoulderpress'],lc:['ثني الركبة','Leg curl','خلف الفخذ','Hamstrings','legcurl'],rd:['الرفعة الرومانية','Romanian deadlift','خلف الفخذ والظهر','Hamstrings and back','rdl'],pk:['البلانك','Plank','البطن','Core','plank'],lu:['الطعنات','Lunge','الفخذ','Thighs','lunge'],gs:['سكوات بالدمبل','Goblet squat','الفخذ','Thighs','gobletsquat'],bc:['ثني الذراع','Biceps curl','الذراع','Arms','bicepscurl'],pd:['دفع التراي','Triceps pushdown','خلف الذراع','Triceps','pushdown'],cf:['رفع السمانة','Calf raise','السمانة','Calves','calfraise'],le:['مدّ الركبة','Leg extension','أمام الفخذ','Quads','legextension'],lr:['رفع جانبي','Lateral raise','الكتف','Shoulders','lateralraise']};
+const c5n=k=>L(C5X[k][0],C5X[k][1]),c5i=k=>`videos/gym/${C5X[k][4]}.jpg`;
+const C5R=['6–8','8–10','10–12','12–15','30 ث','45 ث'],c5r=r=>L(r,r.replace(' ث','s'));
+const c5e=(id,s,r,kg,rest=75)=>({id,s,r,kg,rest});
+const C5PH=()=>[[L('تأسيس','Foundation'),L('تعلّم الحركات بأوزان خفيفة','Learn the moves with light weights')],[L('قوة','Strength'),L('زيادة الأوزان تدريجيًا','Raise the weights step by step')],[L('تخفيف وقياس','Deload and measure'),L('أسبوع أخف ثم قياس InBody','A lighter week, then an InBody scan')]];
+const c5base=()=>[{t:['الجسم كله أ','Full body A'],x:[c5e('lp',3,'10–12',40),c5e('cp',3,'10–12',15),c5e('sr',3,'10–12',20),c5e('ht',3,'10–12',30),c5e('pk',2,'30 ث',0,45)]},{t:['الجسم كله ب','Full body B'],x:[c5e('gs',3,'10–12',10),c5e('ld',3,'10–12',25),c5e('sp',3,'10–12',10),c5e('lc',3,'10–12',20),c5e('cf',2,'12–15',30,45)]},{t:['الجسم كله ج','Full body C'],x:[c5e('rd',3,'10–12',20),c5e('cp',3,'10–12',15),c5e('lu',2,'10–12',0),c5e('lr',2,'12–15',4,60),c5e('pd',2,'12–15',15,60)]}];
+/* sample members, all invented: [ar, en] where text differs */
+const C5M=[
+ {id:1,n:['سارة الخطيب','Sara Al-Khatib'],i:['س','S'],c:'#D9651F',f:1,g:['إنزال الوزن','Lose weight'],m:2,of:3,end:['31 يناير','31 January'],left:36,w:[78.0,77.6,77.1,76.8,76.2,75.9,75.4,75.1],tw:68,done:3,pl:3,wk:[3,3,2,3],kc:[1610,1720,1580,0,1690,1840,1650],kt:1700,pr:96,prt:110,log:6,st:'up',why:['جاهزة لزيادة الوزن في تمرينين','Ready for more weight on two exercises'],share:['t','f','w'],last:['أمس','yesterday'],lg:[['lp',3,12,45,40],['cp',3,12,17.5,15],['sr',3,11,22.5,22.5],['ht',3,12,35,30],['pk',2,'40 ث',0,0]]},
+ {id:2,n:['أحمد العمري','Ahmad Al-Omari'],i:['أ','A'],c:'#4F6E26',f:0,g:['بناء العضل','Build muscle'],m:1,of:6,end:['30 يونيو','30 June'],left:183,w:[71.0,71.2,71.5,71.4,71.9,72.1,72.0,72.4],tw:76,done:4,pl:4,wk:[4,4,3,4],kc:[2650,2810,2700,2590,2900,2760,2840],kt:2800,pr:150,prt:145,log:7,st:'ok',why:['التزم بكل تمارينه هذا الأسبوع','Did every session this week'],share:['t','f','w','i'],last:['اليوم','today'],lg:[['lp',4,10,80,75],['cp',4,9,40,40],['sr',4,10,45,42.5],['sp',3,10,20,20],['bc',3,12,12.5,12.5]]},
+ {id:3,n:['رنا حدّاد','Rana Haddad'],i:['ر','R'],c:'#B7791F',f:1,g:['شدّ الجسم','Tone up'],m:3,of:3,end:['31 ديسمبر','31 December'],left:5,w:[63.0,62.8,62.5,62.6,62.1,61.9,61.8,61.5],tw:60,done:2,pl:3,wk:[3,2,3,2],kc:[1490,1550,0,1600,1520,1480,0],kt:1550,pr:80,prt:95,log:5,st:'end',why:['ينتهي اشتراكها بعد 5 أيام','Her membership ends in 5 days'],share:['t','w'],last:['قبل يومين','2 days ago'],lg:[['ht',3,12,40,40],['gs',3,12,12,12],['ld',3,10,25,25],['lr',2,15,4,4]]},
+ {id:4,n:['خالد النجار','Khaled Al-Najjar'],i:['خ','K'],c:'#B23A3A',f:0,g:['إنزال الوزن','Lose weight'],m:1,of:3,end:['28 فبراير','28 February'],left:64,w:[96.0,95.4,95.6,95.9,96.1,96.3,96.2,96.6],tw:85,done:0,pl:3,wk:[3,2,1,0],kc:[2300,0,0,2700,0,0,0],kt:2100,pr:70,prt:150,log:2,st:'bad',why:['لم يتمرّن منذ 9 أيام، ووزنه يرتفع','No session for 9 days, and his weight is rising'],share:['t','f','w'],last:['قبل 9 أيام','9 days ago'],lg:[['lp',2,10,60,60],['cp',2,8,30,30]]},
+ {id:5,n:['لين المصري','Leen Al-Masri'],i:['ل','L'],c:'#7E9D52',f:1,g:['صحة عامة','Stay healthy'],m:2,of:6,end:['31 مايو','31 May'],left:152,w:[58.0,58.1,57.9,58.0,58.2,58.0,57.9,58.0],tw:58,done:2,pl:2,wk:[2,2,2,2],kc:[1800,1750,1900,1820,0,1780,1850],kt:1800,pr:85,prt:90,log:6,st:'ok',why:['ثابتة على خطتها','Steady on her plan'],share:['t','w'],last:['أمس','yesterday'],lg:[['gs',3,12,8,8],['sr',3,12,20,20],['pk',3,'45 ث',0,0]]},
+ {id:6,n:['يزن الزعبي','Yazan Al-Zoubi'],i:['ي','Y'],c:'#3B2E22',f:0,g:['بناء العضل','Build muscle'],m:2,of:3,end:['15 فبراير','15 February'],left:51,w:[80.0,80.3,80.5,80.9,81.0,81.4,81.6,81.9],tw:84,done:3,pl:4,wk:[4,3,4,3],kc:[2900,3000,2850,0,2950,3100,2980],kt:3000,pr:160,prt:165,log:6,st:'up',why:['رفع الوزن في دفع الأرجل 3 مرات متتالية','Raised the leg press weight 3 times in a row'],share:['t','f','w'],last:['اليوم','today'],lg:[['lp',4,10,110,100],['rd',3,10,60,60],['ld',3,10,55,52.5]]}];
+const C5S={ok:[['ملتزم','ملتزمة'],'On track','c5ok'],up:[['جاهز للزيادة','جاهزة للزيادة'],'Ready for more','c5up'],bad:[['يحتاج متابعة','تحتاج متابعة'],'Needs follow-up','c5bad'],end:[['ينتهي قريبًا','ينتهي قريبًا'],'Ending soon','c5end']};
+const C5SH={t:['التمارين','Training'],f:['الأكل','Food'],w:['الوزن','Weight'],i:['InBody','InBody']};
+const C5={v:'list',f:'all',q:'',mid:1,tab:'train',pm:2,pd:0,open:-1,dirty:{},note:'',sent:{},plans:{}};
+C5M.forEach(m=>C5.plans[m.id]={1:c5base(),2:c5base(),3:c5base()});
+const c5L=a=>L(a[0],a[1]),c5f=n=>(+n).toLocaleString('en-US',{maximumFractionDigits:1}),c5first=m=>c5L(m.n).split(' ')[0];
+const c5g=(m,f,ma)=>L(m.f?f:ma,'');/* Arabic verb by sex */
+const c5tag=m=>`<span class="c5tag ${C5S[m.st][2]}">${L(C5S[m.st][0][m.f],C5S[m.st][1])}</span>`;
+const c5kg=n=>n?L(`${c5f(n)} كغ`,`${c5f(n)} kg`):L('وزن الجسم','body weight');
+const c5cur=()=>C5M.find(m=>m.id===C5.mid);
+const c5min=d=>Math.round(d.x.reduce((a,e)=>a+e.s*(40+e.rest),0)/60+8);
+const c5wk=i=>L(`أسبوع ${i+1}`,`Wk ${i+1}`);
+const C5W=()=>L(['س','ح','ن','ث','ر','خ','ج'],['Sa','Su','Mo','Tu','We','Th','Fr']);
+const c5n2=n=>L(n===1?'تغيير واحد':n===2?'تغييران':n<=10?`${n} تغييرات`:`${n} تغييرًا`,`${n} change${n>1?'s':''}`);
+const c5back=x=>`<button class="c5bk" data-x="${x}" aria-label="${L('رجوع','Back')}">${ic('back')}</button>`;
+/* ---------- members ---------- */
+function c5List(){const n={all:C5M.length,ok:C5M.filter(m=>m.st==='ok'||m.st==='up').length,att:C5M.filter(m=>m.st==='bad').length,end:C5M.filter(m=>m.st==='end').length};
+ const fl=C5M.filter(m=>(C5.f==='all'||(C5.f==='att'?m.st==='bad':C5.f==='end'?m.st==='end':C5.f==='up'?m.st==='up':m.st==='ok'))&&(!C5.q||c5L(m.n).toLowerCase().includes(C5.q.toLowerCase())));
+ const k=C5M.find(m=>m.st==='bad');
+ return`<div class="c5top"><div class="c5av" style="background:var(--blue)">${esc((S.name||L('ك','C'))[0])}</div><div style="flex:1;min-width:0"><small>${L('واجهة المدرّب','Coach view')}</small><h1>${S.name?L(`مرحبًا كوتش ${esc(S.name)}`,`Hello, Coach ${esc(S.name)}`):L('مرحبًا كوتش','Hello, Coach')}</h1></div><button class="c5out" data-x="c5exit">${L('تطبيقي','My app')}</button></div>
+ <p class="c5demo">${L('بيانات تجريبية: يظهر مشتركوك الحقيقيون هنا عندما نربط الخادم.','Sample data: your real members show here once the server is connected.')}</p>
+ <div class="c5kp"><div><b>${n.all}</b><span>${L('مشتركون','Members')}</span></div><div class="o"><b>${n.ok}</b><span>${L('ملتزمون','On track')}</span></div><div class="a"><b>${n.att}</b><span>${L('يحتاجون متابعة','Follow up')}</span></div><div class="e"><b>${n.end}</b><span>${L('ينتهي قريبًا','Ending soon')}</span></div></div>
+ ${k?`<button class="c5sug" data-x="c5m:${k.id}" style="background:#F8E1DE">${tic('timer')}<span class="g"><b>${L(`${c5first(k)} لم ${k.f?'تتمرّن':'يتمرّن'} منذ 9 أيام`,`${c5first(k)} has not trained for 9 days`)}</b><small>${L('رسالة قصيرة منك الآن تعيده أسرع من أي تنبيه.','A short message from you now brings them back faster than any reminder.')}</small></span>${ic('go','flip')}</button>`:''}
+ <label class="c5srch">${ic('go','flip').replace('class="flip"','style="display:none"')}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--mute)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="c5q" placeholder="${L('ابحث عن مشترك','Search members')}" value="${esc(C5.q)}"></label>
+ <div class="c5ft">${[['all',L('الكل','All')],['att',L('يحتاجون متابعة','Follow up')],['up',L('جاهزون للزيادة','Ready for more')],['end',L('ينتهي قريبًا','Ending soon')],['ok',L('ملتزمون','On track')]].map(([k2,t])=>`<button data-x="c5f:${k2}" aria-pressed="${C5.f===k2}">${t}</button>`).join('')}</div>
+ ${fl.length?fl.map(m=>`<button class="c5mem" data-x="c5m:${m.id}"><span class="c5av" style="background:${m.c}">${c5L(m.i)}</span><span class="g"><b>${c5L(m.n)}</b><small>${c5L(m.g)} · ${L(`الشهر ${m.m} من ${m.of}`,`month ${m.m} of ${m.of}`)} · ${L('آخر تمرين','last session')} ${c5L(m.last)}</small><span class="c5dots" aria-label="${L(`${m.done} من ${m.pl} تمارين هذا الأسبوع`,`${m.done} of ${m.pl} sessions this week`)}">${Array.from({length:m.pl},(_,i)=>`<i class="${i<m.done?'on':''}"></i>`).join('')}</span></span>${c5tag(m)}</button>`).join(''):`<p class="mute" style="text-align:center;padding:24px 0">${L('لا يوجد مشترك بهذا الاسم.','No member by that name.')}</p>`}`}
+/* ---------- one member ---------- */
+function c5wChart(m){const a=m.w,mn=Math.min(...a,m.tw)-1,mx=Math.max(...a,m.tw)+1,X0=i=>14+i*(300/(a.length-1)),Y=v=>14+(mx-v)/(mx-mn)*110;
+ return`<svg viewBox="0 0 330 150" style="width:100%;height:auto" direction="ltr" role="img" aria-label="${L('منحنى الوزن','Weight curve')}"><line x1="14" x2="316" y1="${Y(m.tw)}" y2="${Y(m.tw)}" stroke="#E0712C" stroke-width="2" stroke-dasharray="5 5"/><text x="316" y="${Y(m.tw)-6}" font-size="11" text-anchor="end" fill="#B4531B" font-weight="700" font-family="Alexandria">${L('الهدف','Goal')} ${m.tw}</text>
+ <path d="M${a.map((v,i)=>`${X0(i)} ${Y(v)}`).join(' L')}" stroke="#4F6E26" stroke-width="3.5" fill="none" stroke-linejoin="round"/>${a.map((v,i)=>`<circle cx="${X0(i)}" cy="${Y(v)}" r="${i===a.length-1?5.5:3.5}" fill="${i===a.length-1?'#E0712C':'#FFFAF3'}" stroke="#4F6E26" stroke-width="2"/>`).join('')}
+ ${a.map((v,i)=>i%2?'':`<text x="${X0(i)}" y="146" font-size="10.5" text-anchor="middle" fill="#7A6B58" font-family="IBM Plex Sans Arabic">${c5wk(i)}</text>`).join('')}<text x="${X0(a.length-1)}" y="${Y(a.at(-1))-10}" font-size="12" text-anchor="middle" font-weight="800" fill="#3B2E22" font-family="Alexandria">${a.at(-1)}</text></svg>`}
+function c5Member(){const m=c5cur(),dw=+(m.w.at(-1)-m.w[0]).toFixed(1),pl=C5.plans[m.id][m.m];
+ const top=`<div class="c5top">${c5back('c5go:list')}<div class="c5av" style="background:${m.c}">${c5L(m.i)}</div><div style="flex:1;min-width:0"><h1 style="font-size:19px">${c5L(m.n)}</h1><small>${c5L(m.g)} · ${L(`${m.f?'تشترك':'يشترك'} حتى ${m.end[0]}`,`member until ${m.end[1]}`)}</small></div>${c5tag(m)}</div>
+ <div class="c5card"><div class="c5row"><h3>${L(`الشهر ${m.m} من ${m.of}: ${C5PH()[Math.min(m.m,3)-1][0]}`,`Month ${m.m} of ${m.of}: ${C5PH()[Math.min(m.m,3)-1][0]}`)}</h3><span class="sm mute">${m.left<=7?`<b style="color:#B7791F">${L(`باقي ${m.left} أيام`,`${m.left} days left`)}</b>`:L(`باقي ${m.left} يومًا`,`${m.left} days left`)}</span></div>
+ <div class="c5sub">${Array.from({length:m.of},(_,i)=>`<div class="${i+1<m.m?'d':i+1===m.m?'n':''}"><i></i><span>${L(`الشهر ${i+1}`,`M${i+1}`)}</span></div>`).join('')}</div>
+ <div class="c5share">${m.share.map(s=>`<span>✓ ${c5L(C5SH[s])}</span>`).join('')}</div><p class="sm mute" style="margin:6px 0 0">${L(`${m.f?'وافقت':'وافق'} على مشاركة هذه البيانات معك، و${m.f?'تستطيع':'يستطيع'} إيقافها متى ${m.f?'شاءت':'شاء'}.`,'They agreed to share this with you, and can stop at any time.')}</p></div>
+ <div class="c5tabs">${[['train',L('التمارين','Training')],['food',L('الأكل','Food')],['prog',L('التقدّم','Progress')]].map(([k,t])=>`<button data-x="c5t:${k}" aria-pressed="${C5.tab===k}">${t}</button>`).join('')}</div>`;
+ let b='';
+ if(C5.tab==='train'){
+  b=`${m.st==='up'?`<div class="c5sug">${tic('train')}<span class="g"><b>${c5L(m.why)}</b><small>${L(`${m.f?'أنهت':'أنهى'} كل الجولات بالتكرار الأعلى. زيادة 2.5 كغ مناسبة.`,'Every set done at the top of the rep range. 2.5 kg more fits.')}</small></span><button class="c5btn" data-x="c5apply">${L('طبّق','Apply')}</button></div>`:m.st==='bad'?`<div class="c5sug" style="background:#F8E1DE">${tic('timer')}<span class="g"><b>${c5L(m.why)}</b><small>${L('اقتراح: خفّف الخطة إلى يومين في الأسبوع حتى يعود.','Suggestion: drop the plan to two days a week until he is back.')}</small></span><button class="c5btn" data-x="c5msg">${L(m.f?'راسليها':'راسله','Message')}</button></div>`:''}
+  <div class="c5card"><div class="c5row"><h3>${L('هذا الأسبوع','This week')}</h3><span class="sm mute">${L(`${m.done} من ${m.pl} تمارين`,`${m.done} of ${m.pl} sessions`)}</span></div>
+  <div class="c5bars" style="height:64px">${m.wk.map((v,i)=>`<div><i style="height:${Math.max(6,v/m.pl*100)}%" class="${v>=m.pl?'':'ov'}"></i><span>${c5wk(i)}</span></div>`).join('')}</div><p class="sm mute" style="margin:0">${L('الالتزام في آخر 4 أسابيع','Last 4 weeks')}: ${Math.round(m.wk.reduce((a,c)=>a+c,0)/(m.pl*4)*100)}%</p></div>
+  <div class="c5card"><div class="c5row"><h3>${L('آخر تمرين','Last session')} · ${c5L(m.last)}</h3><span class="sm mute">${L(`${m.lg.length} تمارين`,`${m.lg.length} exercises`)}</span></div>
+  ${m.lg.map(([k,s,r,kg,was])=>`<div class="c5lg"><img class="c5th" src="${c5i(k)}" alt="" loading="lazy"><span class="g"><b>${c5n(k)}</b><small><bdi dir="ltr">${s} × ${typeof r==='number'?r:c5r(r)}</bdi>${kg?` · ${c5kg(kg)}`:''}</small></span>${kg>was?`<span class="c5ar u">↑ ${c5f(kg-was)}</span>`:kg<was?`<span class="c5ar d">↓ ${c5f(was-kg)}</span>`:`<span class="c5ar s">${L('ثابت','Same')}</span>`}</div>`).join('')}</div>
+  <div class="c5card"><div class="c5row" style="align-items:center"><div><h3 style="margin:0">${L(`خطة الشهر ${m.m}`,`Month ${m.m} plan`)}</h3><small class="mute">${L(`${pl.length} أيام · ${pl.reduce((a,d)=>a+d.x.length,0)} تمرينًا`,`${pl.length} days · ${pl.reduce((a,d)=>a+d.x.length,0)} exercises`)}${C5.sent[m.id]?L(' · أُرسلت آخر نسخة',' · latest version sent'):''}</small></div><button class="c5btn" data-x="c5go:edit">${L('عدّل الخطة','Edit plan')}</button></div></div>
+  ${C5.sent[m.id]?`<button class="c5lnk" data-x="c5go:pv">${L(`شاهد ما ${m.f?'تراه':'يراه'} ${c5first(m)}`,`See what ${c5first(m)} sees`)}</button>`:''}`}
+ else if(C5.tab==='food'){const mx=Math.max(...m.kc,m.kt)*1.1,on=m.kc.filter(Boolean),avg=Math.round(on.reduce((a,c)=>a+c,0)/on.length);
+  b=`<div class="c5card"><div class="c5row"><h3>${L('السعرات هذا الأسبوع','Calories this week')}</h3><span class="sm mute">${L(`${m.f?'سجّلت':'سجّل'} ${m.log} من 7 أيام`,`${m.log} of 7 days logged`)}</span></div>
+  <div class="c5bars">${m.kc.map((v,i)=>`<div><i class="${!v?'no':v>m.kt*1.08?'ov':''}" style="height:${v/mx*100}%"></i><span>${C5W()[i]}</span></div>`).join('')}<div class="c5tl" style="bottom:calc(${m.kt/mx*100}% * .82 + 18px)"></div></div>
+  <p class="sm" style="margin:4px 0 0">${L(`المعدّل <b>${c5f(avg)}</b> من هدف <b>${c5f(m.kt)}</b> سعرة. `,`Average <b>${c5f(avg)}</b> of a <b>${c5f(m.kt)}</b> kcal target. `)}${avg>m.kt*1.05?L('أعلى من الهدف.','Above target.'):avg<m.kt*.85?L('أقل من الهدف بكثير.','Well below target.'):L('قريب من الهدف.','Close to target.')}</p></div>
+  <div class="c5card"><h3>${L('البروتين','Protein')}</h3><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:10px;border-radius:8px;background:var(--line);overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,m.pr/m.prt*100)}%;background:${m.pr>=m.prt*.85?'#4F6E26':'#E0712C'}"></i></div><b style="font-size:14px;white-space:nowrap">${L(`${m.pr} من ${m.prt} غ`,`${m.pr} of ${m.prt} g`)}</b></div><p class="sm mute" style="margin:6px 0 0">${m.pr<m.prt*.8?L('البروتين قليل لهدفه. اقترح مصدرًا في كل وجبة.','Protein is low for the goal. Suggest a source at every meal.'):L('البروتين مناسب.','Protein is on track.')}</p></div>
+  <div class="c5card"><h3>${L(`ما ${m.f?'أكلته':'أكله'} اليوم`,'Eaten today')}</h3>${[[L('فطور','Breakfast'),L('لبنة وزعتر مع خبز أسمر','Labneh and zaatar with brown bread'),420],[L('غداء','Lunch'),L('شاورما دجاج بلا بطاطا','Chicken shawarma, no fries'),610],[L('سناك','Snack'),L('لبن وحبتا تمر','Yoghurt and two dates'),180]].map(([a,b2,k])=>`<div class="c5ml"><span><b style="font-size:14px">${a}</b><br><small>${b2}</small></span><b style="font-size:14px">${k}</b></div>`).join('')}</div>
+  <div class="c5card c5row" style="align-items:center"><div><h3 style="margin:0">${L('هدف السعرات','Calorie target')}</h3><small class="mute">${L('يحسبه التطبيق، ويمكنك تعديله','The app works it out; you can change it')}</small></div><div class="c5stp"><button data-x="c5kt:-50" aria-label="${L('أقل','Less')}">−</button><output>${c5f(m.kt)}</output><button data-x="c5kt:50" aria-label="${L('أكثر','More')}">+</button></div></div>
+  <h3 style="font-size:15px;margin:6px 0">${L('ملاحظة عن الأكل','A note about food')}</h3><textarea id="c5fn" placeholder="${L('مثال: أضف بيضة أو لبنة إلى الفطور.','Example: add an egg or labneh to breakfast.')}"></textarea><button class="cta" data-x="c5fsend">${L('أرسل الملاحظة','Send the note')}</button>`}
+ else{b=`<div class="c5card"><div class="c5row"><h3>${L('الوزن · آخر 8 أسابيع','Weight · last 8 weeks')}</h3><span class="c5ar ${(m.g[1]==='Build muscle'?dw>0:dw<0)?'u':'d'}"><bdi dir="ltr">${dw>0?'+':''}${dw}</bdi> ${L('كغ','kg')}</span></div>${c5wChart(m)}</div>
+  <div class="c5card"><h3>${L('القوة','Strength')}</h3>${m.lg.filter(l=>l[3]).slice(0,3).map(([k,,,kg])=>{const st=[kg*.8,kg*.85,kg*.9,kg*.95,kg].map(v=>Math.round(v/2.5)*2.5);return`<div class="c5lg"><img class="c5th" src="${c5i(k)}" alt="" loading="lazy"><span class="g"><b>${c5n(k)}</b><small>${L(`من ${c5f(st[0])} إلى ${c5f(kg)} كغ خلال الشهر`,`From ${c5f(st[0])} to ${c5f(kg)} kg this month`)}</small></span><svg viewBox="0 0 70 30" width="70" height="30" direction="ltr" aria-hidden="true"><path d="M${st.map((v,i)=>`${4+i*15.5} ${26-(v-st[0])/(kg-st[0]||1)*22}`).join(' L')}" stroke="#E0712C" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>`}).join('')||`<p class="mute sm">${L('تمارين بوزن الجسم فقط.','Body-weight exercises only.')}</p>`}</div>
+  <div class="c5card"><h3>${L('القياسات','Measurements')}</h3><p class="sm mute" style="margin:0">${m.share.includes('i')?L('آخر فحص InBody قبل 3 أسابيع: دهون 18% · عضل 33.1 كغ.','Last InBody scan 3 weeks ago: fat 18% · muscle 33.1 kg.'):L('لم يُشارك فحص InBody بعد. اقترح فحصًا في نهاية الشهر.','No InBody scan shared yet. Suggest one at the end of the month.')}</p></div>`}
+ return top+b}
+/* ---------- plan editor ---------- */
+function c5Edit(){const m=c5cur(),pl=C5.plans[m.id][C5.pm],d=pl[C5.pd],dk=`${m.id}:${C5.pm}`,PH=C5PH(),nm=Math.min(m.of,3);
+ return`<div class="c5top">${c5back('c5m:'+m.id)}<div style="flex:1"><small>${c5L(m.n)}</small><h1 style="font-size:20px">${L('خطة التمارين','Training plan')}</h1></div></div>
+ <div class="c5ph">${Array.from({length:nm},(_,i)=>`<button data-x="c5pm:${i+1}" aria-pressed="${C5.pm===i+1}"><b>${L(`الشهر ${i+1}`,`Month ${i+1}`)}${i+1===m.m?L(' · الآن',' · now'):''}</b><small>${PH[i][0]}</small></button>`).join('')}</div>
+ <p class="sm mute" style="margin:-2px 0 10px">${PH[C5.pm-1][1]}.</p>
+ <div class="c5tabs">${pl.map((x,i)=>`<button data-x="c5pd:${i}" aria-pressed="${C5.pd===i}">${L(`يوم ${i+1}`,`Day ${i+1}`)}</button>`).join('')}</div>
+ <h3 style="margin:2px 0 8px;font-size:16px">${c5L(d.t)} · <span class="mute" style="font-weight:600">${L(`حوالي ${c5min(d)} دقيقة`,`about ${c5min(d)} min`)}</span></h3>
+ ${d.x.map((e,i)=>{const o=C5.open===i,ch=C5.dirty[dk]?.[C5.pd]?.[e.id];return`<div class="c5ex"><button class="c5exh" data-x="c5o:${i}" aria-expanded="${o}"><img class="c5th" src="${c5i(e.id)}" alt="" loading="lazy"><span class="g"><b>${c5n(e.id)}${ch?`<span class="c5chg">${c5L(ch)}</span>`:''}</b><small><bdi dir="ltr">${e.s} × ${c5r(e.r)}</bdi> · ${c5kg(e.kg)} · ${L(`راحة ${e.rest} ث`,`rest ${e.rest}s`)}</small></span>${o?'':ic('go','flip')}</button>
+ ${o?`<div class="c5exb">${[['s',L('الجولات','Sets'),e.s,1],['r',L('التكرار','Reps'),`<bdi dir="ltr">${c5r(e.r)}</bdi>`,1],['kg',L('الوزن','Weight'),e.kg?c5f(e.kg):'—',2.5],['rest',L('الراحة','Rest'),L(`${e.rest} ث`,`${e.rest}s`),15]].map(([k,t,v,st])=>`<div class="c5st"><span>${t}</span><div class="c5stp"><button data-x="c5v:${k}:-${st}" aria-label="${L('أقل','Less')}">−</button><output>${v}</output><button data-x="c5v:${k}:${st}" aria-label="${L('أكثر','More')}">+</button></div></div>`).join('')}
+ <div class="c5exa"><button data-x="c5swap">${L('بدّل التمرين','Swap')}</button><button data-x="c5up">${L('انقل للأعلى','Move up')}</button><button class="del" data-x="c5del">${L('احذف','Remove')}</button></div></div>`:''}</div>`}).join('')}
+ <button class="c5add" data-x="c5lib">${L('+ أضف تمرينًا','+ Add an exercise')}</button>
+ ${C5.pm<nm?`<button class="c5lnk" data-x="c5copy">${L(`انسخ خطة الشهر ${C5.pm} إلى الشهر ${C5.pm+1}`,`Copy month ${C5.pm} to month ${C5.pm+1}`)}</button>`:''}
+ <h3 style="font-size:15px;margin:6px 0">${L(`ملاحظة ${m.f?'لـ':'لـ'}${c5first(m)}`,`A note for ${c5first(m)}`)}</h3><textarea id="c5note" placeholder="${L(m.f?'مثال: ارفعي الوزن فقط إذا أنهيتِ كل الجولات براحة.':'مثال: ارفع الوزن فقط إذا أنهيت كل الجولات براحة.','Example: raise the weight only when every set feels comfortable.')}">${esc(C5.note)}</textarea>
+ <button class="cta" data-x="c5save">${L(`احفظ وأرسل إلى ${c5first(m)}`,`Save and send to ${c5first(m)}`)}</button>`}
+/* ---------- what the member sees ---------- */
+function c5Preview(){const m=c5cur(),s=C5.sent[m.id],d=C5.plans[m.id][m.m][0],PH=C5PH(),cn=S.name?esc(S.name):L('مدرّبك','your coach');
+ return`<div class="c5top">${c5back('c5m:'+m.id)}<div style="flex:1"><small>${L(`ما ${m.f?'تراه':'يراه'} ${c5first(m)} في ${m.f?'تطبيقها':'تطبيقه'}`,`What ${c5first(m)} sees in the app`)}</small><h1 style="font-size:20px">${L('تمريني','Train')}</h1></div></div>
+ ${s?`<div class="c5ban"><span class="c5av" style="background:var(--blue);width:40px;height:40px;font-size:15px">${esc((S.name||L('ك','C'))[0])}</span><span><b>${S.name?L(`كوتش ${cn} عدّل خطتك`,`Coach ${cn} updated your plan`):L(`${cn} عدّل خطتك`,`Your coach updated your plan`)}</b>${s.n?`<span class="sm mute">${L(`${c5n2(s.n)} في خطة الشهر ${s.pm}`,`${c5n2(s.n)} in the month ${s.pm} plan`)}</span>`:''}${s.note?`<p>«${esc(s.note)}»</p>`:''}</span></div>`:''}
+ <div class="c5card"><small class="mute">${L(`تمرين اليوم · الشهر ${m.m}: ${PH[m.m-1][0]}`,`Today · month ${m.m}: ${PH[m.m-1][0]}`)}</small><h2 style="margin:2px 0 4px;font-size:22px">${c5L(d.t)}</h2><p class="sm mute" style="margin:0 0 4px">${L(`${d.x.length} تمارين · حوالي ${c5min(d)} دقيقة`,`${d.x.length} exercises · about ${c5min(d)} min`)}</p><div class="cta" style="display:grid;place-items:center">${L('ابدأ التمرين','Start the session')}</div></div>
+ ${d.x.map(e=>{const ch=C5.dirty[`${m.id}:${m.m}`]?.[0]?.[e.id];return`<div class="c5ex"><div class="c5exh"><img class="c5th" src="${c5i(e.id)}" alt="" loading="lazy"><span class="g"><b>${c5n(e.id)}${s&&ch?`<span class="c5chg">${c5L(ch)}</span>`:''}</b><small><bdi dir="ltr">${e.s} × ${c5r(e.r)}</bdi> · ${c5kg(e.kg)}</small></span></div></div>`}).join('')}`}
+/* ---------- drawing ---------- */
+function c5Draw(top){document.documentElement.lang=S.lang;document.documentElement.dir=L('rtl','ltr');try{theme();side()}catch(e){}
+ const s=$('#scr'),y=s.scrollTop;s.innerHTML=`<div class="c5">${C5.v==='list'?c5List():C5.v==='edit'?c5Edit():C5.v==='pv'?c5Preview():c5Member()}</div>`;$('#phone>nav')?.remove();s.scrollTop=top?0:y;
+ const q=$('#c5q');if(q)q.oninput=e=>{C5.q=e.target.value.trim();const p=q.selectionStart;c5Draw();const n=$('#c5q');n.focus();n.setSelectionRange(p,p)};
+ const nt=$('#c5note');if(nt)nt.oninput=e=>C5.note=e.target.value;
+ try{history.replaceState(null,'','#coach5')}catch(e){}save()}
+{const R5=render;render=function(top){if(S.role==='coach'&&S.done)return c5Draw(top);return R5(top)}}
+/* ---------- actions ---------- */
+const c5mark=(id,t)=>{const k=`${C5.mid}:${C5.pm}`;C5.dirty[k]=C5.dirty[k]||{};C5.dirty[k][C5.pd]=C5.dirty[k][C5.pd]||{};C5.dirty[k][C5.pd][id]=t};
+const c5day=()=>C5.plans[C5.mid][C5.pm][C5.pd],c5ex=()=>c5day().x[C5.open];
+const C5T={nw:['جديد','New'],up:['وزن أعلى','More weight'],dn:['وزن أخف','Less weight'],ed:['معدّل','Changed']};
+X.c5on=()=>{S.role='coach';C5.v='list';close?.();render(1)};
+X.c5exit=()=>{S.role='';tab='me';render(1)};
+X.c5go=v=>{if(v==='edit'){C5.v='edit';C5.pm=c5cur().m;C5.pd=0;C5.open=-1}else C5.v=v;render(1)};
+X.c5m=v=>{C5.mid=+v;C5.v='m';C5.tab='train';render(1)};
+X.c5f=v=>{C5.f=v;render()};X.c5t=v=>{C5.tab=v;render()};
+X.c5pm=v=>{C5.pm=+v;C5.pd=0;C5.open=-1;render()};X.c5pd=v=>{C5.pd=+v;C5.open=-1;render()};
+X.c5o=v=>{C5.open=C5.open===+v?-1:+v;render()};
+X.c5v=v=>{const[k,n]=v.split(':'),o=c5ex();if(!o)return;const d=+n;
+ if(k==='s'){o.s=clamp(o.s+Math.sign(d),1,6);c5mark(o.id,C5T.ed)}
+ if(k==='r'){o.r=C5R[clamp(C5R.indexOf(o.r)+Math.sign(d),0,C5R.length-1)];c5mark(o.id,C5T.ed)}
+ if(k==='kg'){const was=o.kg;o.kg=Math.max(0,o.kg+d);c5mark(o.id,o.kg>was?C5T.up:C5T.dn)}
+ if(k==='rest'){o.rest=clamp(o.rest+d,30,180);c5mark(o.id,C5T.ed)}render()};
+const c5libH=sw=>{const used=c5day().x.map(e=>e.id);return`${head(sw?L('بدّل بتمرين آخر','Swap for another exercise'):L('أضف تمرينًا','Add an exercise'))}<div class="c5lib">${Object.keys(C5X).filter(k=>!used.includes(k)).map(k=>`<button data-x="c5pick:${k}:${sw?1:0}"><img src="${c5i(k)}" alt="" loading="lazy"><b>${c5n(k)}</b><small>${L(C5X[k][2],C5X[k][3])}</small></button>`).join('')}</div>`};
+X.c5lib=()=>open2(c5libH(0));X.c5swap=()=>open2(c5libH(1));
+X.c5pick=v=>{const[k,sw]=v.split(':');if(+sw){const o=c5ex();c5day().x[C5.open]={...o,id:k}}else{c5day().x.push(c5e(k,3,'10–12',0));C5.open=c5day().x.length-1}c5mark(k,C5T.nw);close();render()};
+X.c5del=()=>{const o=c5ex();c5day().x.splice(C5.open,1);C5.open=-1;render();toast('calm',L(`حُذف ${c5n(o.id)}`,`${c5n(o.id)} removed`))};
+X.c5up=()=>{if(C5.open>0){const x=c5day().x;[x[C5.open-1],x[C5.open]]=[x[C5.open],x[C5.open-1]];C5.open--}render()};
+X.c5copy=()=>{const m=c5cur();C5.plans[m.id][C5.pm+1]=JSON.parse(JSON.stringify(C5.plans[m.id][C5.pm]));render();toast('happy',L(`نُسخت الخطة إلى الشهر ${C5.pm+1}`,`Copied to month ${C5.pm+1}`))};
+X.c5apply=()=>{const m=c5cur(),k=`${m.id}:${m.m}`;let n=0;C5.plans[m.id][m.m].forEach((dd,di)=>dd.x.forEach(x=>{const l=m.lg.find(l=>l[0]===x.id);if(l&&l[3]&&n<2){x.kg=l[3]+2.5;C5.dirty[k]=C5.dirty[k]||{};C5.dirty[k][di]=C5.dirty[k][di]||{};C5.dirty[k][di][x.id]=C5T.up;n++}}));m.st='ok';C5.v='edit';C5.pm=m.m;C5.pd=0;C5.open=-1;render(1);toast('happy',L('رُفع الوزن 2.5 كغ في تمرينين. راجع ثم أرسل.','2.5 kg added on two exercises. Check, then send.'))};
+X.c5kt=v=>{c5cur().kt+=+v;render()};
+X.c5fsend=()=>{const t=$('#c5fn')?.value.trim();if(!t)return toast('think',L('اكتب الملاحظة أولًا.','Write the note first.'));$('#c5fn').value='';toast('happy',L(`أُرسلت الملاحظة إلى ${c5first(c5cur())}`,`Note sent to ${c5first(c5cur())}`))};
+X.c5msg=()=>{const m=c5cur();open2(`${head(L(`رسالة إلى ${c5first(m)}`,`Message to ${c5first(m)}`))}<textarea class="c5ta" id="c5mt">${L(`اشتقنا لك يا ${c5first(m)}. خففت لك الخطة إلى يومين هذا الأسبوع، نبدأ غدًا؟`,`We miss you, ${c5first(m)}. I made this week two days. Shall we start tomorrow?`)}</textarea><div style="height:10px"></div><button class="cta" data-x="c5msend">${L('أرسل','Send')}</button>`)};
+X.c5msend=()=>{close();toast('happy',L(`أُرسلت الرسالة إلى ${c5first(c5cur())}`,`Message sent to ${c5first(c5cur())}`))};
+X.c5save=()=>{const m=c5cur(),k=`${m.id}:${C5.pm}`,n=Object.entries(C5.dirty[k]||{}).reduce((a,[di,o])=>a+Object.keys(o).filter(id=>C5.plans[m.id][C5.pm][di]?.x.some(e=>e.id===id)).length,0);C5.sent[m.id]={n,note:C5.note.trim(),pm:C5.pm};C5.note='';C5.v='pv';render(1);toast('happy',L(`أُرسلت الخطة إلى ${c5first(m)}.`,`Plan sent to ${c5first(m)}.`))};
+/* the entry on the account page */
+{const rMe5=rMe;rMe=function(){const h=rMe5(),b=`<button class="nx" style="padding:10px 14px" data-x="c5on"><span class="ph" style="width:46px;height:46px;border-radius:14px">${tic('coach')}</span><span style="flex:1"><b>${L('واجهة المدرّب','Coach view')}</b><span class="mute sm">${L('للمدرّبين: تابع مشتركيك وعدّل خططهم','For coaches: follow your members and edit their plans')}</span></span>${ic('go','flip')}</button>`,i=h.indexOf('<button class="nx" style="padding:10px 14px" data-x="premium"');return i<0?h+b:h.slice(0,i)+b+h.slice(i)}}
+
+/* the first render ran before this file loaded */
+try{render()}catch(e){}
 </script>
 </body>
 </html>
