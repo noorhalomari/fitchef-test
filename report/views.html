@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>واجهات فِت شِف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7EFE4;--card:#FFFAF3;--ink:#3B2E22;--mute:#7A6B58;--line:#EADBC8;--or:#D9651F;--or2:#B4531B;--tint:#FBE6D6;--ol:#4F6E26;--pt:#E8F0D6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3,button{font-family:Alexandria,Tahoma,sans-serif}
+h1{font-size:clamp(24px,3vw,34px);margin:0;line-height:1.3}h2{font-size:22px;margin:0 0 4px}
+.w{max-width:1120px;margin-inline:auto;padding:24px 16px 60px}
+.mute{color:var(--mute)}p{margin:0}
+.roles{display:flex;gap:8px;overflow:auto;padding:18px 2px 14px;scrollbar-width:none}
+button{cursor:pointer;border:0;color:inherit;background:var(--card);font-weight:700;font-size:15px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.roles button{flex:none;padding:11px 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.roles [aria-pressed=true]{background:var(--or);color:#fff;box-shadow:none}
+.g{display:grid;grid-template-columns:391px minmax(0,1fr);gap:34px;align-items:start}
+.ph{width:391px;height:796px;border-radius:44px;background:var(--ink);padding:8px;position:sticky;top:16px}
+.ph iframe{width:375px;height:780px;border:0;border-radius:36px;background:var(--bg);display:block}
+.sc{display:grid;gap:10px;margin-top:16px}
+.s{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.s.on{box-shadow:inset 0 0 0 2.5px var(--or)}
+.s>button.t{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;background:none;padding:0;font-size:17px}.t span{color:var(--or2);font-size:14px;white-space:nowrap}
+.s p{font-size:15.5px;color:var(--mute);margin:3px 0 10px}
+.v{display:flex;gap:8px;flex-wrap:wrap}.v button{padding:9px 14px;border-radius:12px;background:#F3EBDF;font-size:14px}
+.v [data-v=y][aria-pressed=true]{background:var(--ol);color:#fff}.v [data-v=n][aria-pressed=true]{background:var(--or);color:#fff}
+textarea{width:100%;margin-top:10px;min-height:64px;border:0;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff;padding:10px 12px;font:inherit;font-size:16px;color:inherit}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.bar button{background:var(--or);color:#fff;padding:12px 20px;border-radius:99px}
+@media(max-width:860px){.g{grid-template-columns:1fr}.ph{position:static;margin-inline:auto}.ph{width:min(391px,100%)}.ph iframe{width:100%}}
+</style>
+</head>
+<body><div class="w">
+<h1>واجهات فِت شِف</h1>
+<p class="mute">اختر واجهة، ثم افتح كل شاشة وجرّبها داخل الهاتف. البيانات كلها تجريبية، ولا تمس بيانات تطبيقك.</p>
+<div class="roles" id="roles"></div>
+<div class="g"><div class="ph"><iframe id="f" title="التطبيق"></iframe></div>
+<div><h2 id="rt"></h2><p class="mute" id="rd"></p><div class="sc" id="sc"></div>
+<div class="bar"><button id="cp">انسخ ملاحظاتي</button><span class="mute" id="ct"></span></div></div></div>
+</div>
+<script>
+const M=[['tab:home','اليوم','السعرات والبروتين والماء، والخطوة التالية، واقتراحات الأكل.'],['tab:body','جسمي','شكل الجسم والوزن والاتجاه.']];
+const R={
+free:['مشترك عادي','يحصل على الأكل والتمرين والشيف وكل تحذيرات السلامة. المزايا المدفوعة عليها علامة Premium.',[...M,['tab:train','تمريني','خطة آمنة تناسب حالته. خريطة العضلات ومكتبة التمارين مقفلتان.'],['tab:coach','المدرّب','أسئلة سريعة وأسئلة مكتوبة.'],['tab:me','حسابي','بطاقة الاشتراك والبيانات والصحة.'],['x:premium','صفحة Premium','المقارنة والسعر والأيام المجانية.']]],
+prem:['Premium','من دون نادٍ. المدرّب الذكي يراجع الخطة كل أسبوع.',[...M,['tab:train','تمريني','بطاقة المدرّب الذكي: الأسبوع من 4، والاقتراحات وسبب كل منها.'],['x:lib5','مكتبة التمارين','كل التمارين مع البحث.'],['x:ib','فحص InBody','القراءة والمقارنة.'],['tab:coach','المدرّب','الأسئلة والمراجعة.'],['tab:me','حسابي','بطاقة Premium.']]],
+gym:['مشترك النادي','Premium تلقائي، وخطته من مدرّبه.',[...M,['tab:train','تمريني','بطاقة خطة الكوتش والشهر وملاحظته.'],['x:shr','ماذا يرى مدرّبي؟','كل معلومة وحدها، والصحة مغلقة في البداية.'],['tab:me','حسابي','النادي وتاريخ الانتهاء.']]],
+coach:['المدرّب','يتابع مشتركيه ويعدّل خططهم.',[['x:c5go:list','قائمة المشتركين','من يحتاج متابعة ومن ينتهي اشتراكه.'],['x:c5m:3','ملف مشتركة عندها ألم','التمارين غير المناسبة مع السبب، لأنها وافقت.'],['x:c5m:5','ملف مشتركة لم تشارك السبب','يرى الأثر فقط، والتمرين الممنوع لا يُرسل.'],['x:c5m:7','ملف بانتظار الطبيب','يجهّز الخطة ولا تبدأ بعد.'],['x:c5edit3','محرّر الخطة','الجولات والتكرار والوزن والراحة والبدائل.']]],
+owner:['مدير النادي','يرى الأعداد فقط، ولا يرى أكل أي مشترك أو صحته.',[['x:gmv:home','نظرة عامة','النشطون والالتزام والتنبيهات.'],['x:gmv:co','المدرّبون','أداء كل مدرّب والدعوات.'],['x:gmv:sub','الاشتراكات','ما ينتهي قريبًا والتجديد والمدد.'],['x:gmv:bill','الفاتورة','دينار عن كل مشترك نشط.']]]};
+const $=s=>document.querySelector(s),K='fitchef-views';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}let r='free',cur=0,rdy=false;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+function go(i){cur=i;const w=$('#f').contentWindow;if(rdy&&w.goV)w.goV(R[r][2][i][0]);document.querySelectorAll('.s').forEach((e,j)=>e.classList.toggle('on',j===i))}
+function count(){const a=Object.entries(R).flatMap(([k,x])=>x[2].map(s=>k+'|'+s[0]));$('#ct').textContent=`الشاشات المثبّتة: ${a.filter(k=>st[k]?.v==='y').length} من ${a.length}`}
+const fit=()=>{$('.ph').style.zoom=innerWidth>860?Math.min(1,(innerHeight-32)/796):1};fit();addEventListener('resize',fit);
+function draw(){$('#roles').innerHTML=Object.entries(R).map(([k,x])=>`<button data-r="${k}" aria-pressed="${k===r}">${x[0]}</button>`).join('');$('#rt').textContent=R[r][0];$('#rd').textContent=R[r][1];
+ $('#sc').innerHTML=R[r][2].map(([k,t,d],i)=>{const q=st[r+'|'+k]||{};return`<div class="s ${i===cur?'on':''}"><button class="t" data-i="${i}">${t}<span>افتحها</span></button><p>${d}</p><div class="v"><button data-v="y" data-k="${k}" aria-pressed="${q.v==='y'}">ثبّتها</button><button data-v="n" data-k="${k}" aria-pressed="${q.v==='n'}">أريد تعديلًا</button></div>${q.v==='n'?`<textarea data-k="${k}" aria-label="ملاحظتك على ${t}" placeholder="ما التغيير المطلوب؟"></textarea>`:''}</div>`}).join('');
+ document.querySelectorAll('textarea').forEach(e=>{e.value=st[r+'|'+e.dataset.k]?.c||'';e.oninput=()=>{st[r+'|'+e.dataset.k].c=e.value;save()}});count()}
+function load(k){r=k;cur=0;rdy=false;draw();const f=$('#f');f.onload=()=>{rdy=true;setTimeout(()=>go(cur),250)};f.src=`../index.html?view=${k}`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r)return load(b.dataset.r);if(b.dataset.i)return go(+b.dataset.i);
+ if(b.dataset.v){const k=r+'|'+b.dataset.k,q=st[k]||(st[k]={});q.v=q.v===b.dataset.v?'':b.dataset.v;save();return draw()}
+ if(b.id==='cp'){const o=Object.entries(R).map(([k,x])=>{const l=x[2].filter(s=>st[k+'|'+s[0]]?.v).map(s=>{const q=st[k+'|'+s[0]];return`- ${s[1]}: ${q.v==='y'?'مثبّتة':'تعديل'}${q.v==='n'&&q.c?' · '+q.c:''}`});return l.length?x[0]+'\n'+l.join('\n'):''}).filter(Boolean).join('\n\n');
+  if(!o){b.textContent='اختر شاشة أولًا';return setTimeout(()=>b.textContent='انسخ ملاحظاتي',1800)}navigator.clipboard.writeText(o).then(()=>b.textContent='نُسخت',()=>b.textContent='لم يسمح المتصفح بالنسخ');setTimeout(()=>b.textContent='انسخ ملاحظاتي',1800)}});
+load(R[location.hash.slice(1)]?location.hash.slice(1):'free');
+</script></body></html>
